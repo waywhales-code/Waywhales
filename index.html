@@ -544,6 +544,222 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 }
 </style>
 
+<style id="cosmos-flowline-calendar-polish">
+/* COSMOS calendar: Flowline-inspired glass surface, using the real supplement log. */
+#calendarView > .panel{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+  grid-template-areas:
+    "head head"
+    "calendar selected"
+    "legend progress"
+    "legend history";
+  gap:16px 22px;
+  padding:clamp(18px,2.5vw,28px);
+  border:1px solid rgba(205,225,195,.2);
+  border-radius:28px;
+  color:#f1f4e9;
+  background:linear-gradient(155deg,rgba(31,67,48,.88),rgba(9,29,21,.94));
+  box-shadow:0 22px 58px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(22px) saturate(1.25);
+  backdrop-filter:blur(22px) saturate(1.25);
+}
+#calendarView .calendar-head{
+  grid-area:head;
+  display:flex;
+  align-items:center;
+  gap:14px!important;
+  margin:0;
+  padding:0 0 14px;
+  border-bottom:1px solid rgba(225,238,215,.14);
+}
+#calendarView .calendar-head h2{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+  color:#f1f4e9!important;
+  text-align:center;
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:clamp(23px,3vw,32px)!important;
+  letter-spacing:-.45px;
+}
+#calendarView .calendar-head button{
+  flex:0 0 44px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  border:1px solid rgba(220,235,207,.18)!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045))!important;
+  color:#edf3e5!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+  font-size:27px!important;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+#calendarView .calendar-head button:hover{
+  transform:translateY(-1px);
+  background:rgba(210,230,190,.16)!important;
+  border-color:rgba(220,235,207,.34)!important;
+}
+#calendarView .calendar{grid-area:calendar;align-self:start;gap:7px;margin:0}
+#calendarView .dayname{
+  display:flex;align-items:center;justify-content:center;
+  min-height:30px;padding:4px 0;
+  border-radius:10px;
+  color:rgba(237,243,229,.55);
+  background:rgba(255,255,255,.035);
+  font-size:10px;font-weight:700;letter-spacing:.65px;
+}
+#calendarView .day{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  min-width:0;min-height:66px;padding:10px 9px 8px;
+  border:1px solid rgba(225,238,215,.1);
+  border-radius:15px;
+  color:#eaf0e5;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+  font-size:14px;font-weight:550;
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+#calendarView .day:hover{
+  transform:translateY(-1px);
+  border-color:rgba(205,226,187,.3);
+  background:rgba(220,238,205,.11);
+}
+#calendarView .day.weekend:not(.holiday-day){color:rgba(234,240,229,.55)}
+#calendarView .day.today{
+  border:1px solid rgba(198,220,161,.78)!important;
+  box-shadow:inset 0 0 0 1px rgba(198,220,161,.18),0 0 0 2px rgba(198,220,161,.06);
+}
+#calendarView .day.selected{
+  border:1px solid #c6dba9!important;
+  color:#173b2b!important;
+  background:linear-gradient(145deg,#e7efdc,#cbdcba)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.75);
+  font-weight:750;
+}
+#calendarView .day.holiday-day{
+  border:1px solid rgba(210,133,122,.3)!important;
+  background:rgba(137,64,56,.2)!important;
+  color:#f0c5bb!important;
+}
+#calendarView .day.holiday-day.selected{
+  border:1px solid #e6b8a9!important;
+  background:linear-gradient(145deg,#f0d9cd,#dfb9aa)!important;
+  color:#62372f!important;
+}
+#calendarView .day .dot{
+  width:7px;height:7px;margin-top:auto;
+  border-radius:50%;
+  background:#b8d49a;
+  box-shadow:0 0 0 3px rgba(184,212,154,.1),0 0 10px rgba(184,212,154,.45);
+}
+#calendarView .day.selected .dot{background:#315a3d;box-shadow:0 0 0 3px rgba(49,90,61,.12)}
+#calendarView .day.holiday-day .dot{background:#e6a295;box-shadow:0 0 0 3px rgba(230,162,149,.12)}
+#calendarView .calendar-legend{grid-area:legend;align-self:start;padding:2px 2px 0;color:rgba(237,243,229,.58)}
+#calendarView .calendar-legend i.marked{background:#b8d49a;box-shadow:0 0 8px rgba(184,212,154,.4)}
+#calendarView .calendar-legend i.holiday{background:#df9184}
+#calendarView .selected-day-toolbar{
+  grid-area:selected;
+  min-width:0;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start;
+  gap:14px!important;
+  margin:0!important;
+  padding:18px;
+  border:1px solid rgba(225,238,215,.12);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#calendarView .selected-day-copy .sub{
+  color:#f0f3e8!important;
+  font-size:17px!important;
+  line-height:1.4;
+  font-weight:600;
+}
+#calendarView .selected-day-holiday{color:#efb9aa!important}
+#calendarView .selected-day-toolbar .btn{
+  width:100%!important;min-width:0!important;min-height:46px!important;
+  border:1px solid rgba(222,238,207,.18)!important;
+  border-radius:14px!important;
+  background:linear-gradient(135deg,#dce9ce,#b9d19f)!important;
+  color:#183d2a!important;
+  -webkit-text-fill-color:#183d2a!important;
+  font-size:14px!important;font-weight:750!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16)!important;
+}
+#calendarView .selected-day-result{
+  grid-area:progress;
+  min-width:0;
+  margin:0!important;padding:17px 18px;
+  border:1px solid rgba(225,238,215,.12)!important;
+  border-radius:20px;
+  background:rgba(255,255,255,.055)!important;
+}
+#calendarView .selected-day-result>div:first-child{color:#eaf0e5!important}
+#calendarView .selected-day-result strong{color:#dce9ce!important}
+#calendarView .selected-day-result p{color:rgba(237,243,229,.58)!important}
+#calendarView .selected-day-result .progress-track{
+  overflow:hidden;border-radius:999px;background:rgba(255,255,255,.12)!important;
+}
+#calendarView .selected-day-result .progress-track span{
+  border-radius:999px;background:linear-gradient(90deg,#9fbd82,#d7e8bf)!important;
+  box-shadow:0 0 12px rgba(173,207,143,.28);
+}
+#calendarView #dayHistory{
+  grid-area:history;
+  min-width:0;
+  display:grid;
+  align-content:start;
+  gap:10px;
+}
+#calendarView #dayHistory .history-day-head{color:#eaf0e5}
+#calendarView #dayHistory .empty{
+  border-color:rgba(225,238,215,.2);
+  color:rgba(237,243,229,.66);
+  background:rgba(255,255,255,.035);
+}
+#calendarView #dayHistory .supp{
+  border:1px solid rgba(32,59,45,.1);
+  border-radius:16px;
+  box-shadow:0 7px 18px rgba(0,0,0,.12);
+}
+#calendarView #dayHistory .supp .supp-name{font-size:15px!important}
+#calendarView #dayHistory .supp .supp-meta{font-size:13px!important}
+@media(max-width:819px){
+  #calendarView > .panel{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "calendar" "legend" "selected" "progress" "history";
+    gap:13px;
+    padding:16px;
+    border-radius:23px;
+  }
+  #calendarView .calendar-head{gap:9px!important;padding-bottom:12px}
+  #calendarView .calendar-head button{
+    flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;
+    border-radius:14px!important;
+  }
+  #calendarView .calendar-head h2{font-size:clamp(21px,5.4vw,29px)!important}
+  #calendarView .calendar{gap:5px}
+  #calendarView .dayname{min-height:27px;font-size:9px;letter-spacing:.3px}
+  #calendarView .day{min-height:52px;padding:7px 6px 6px;border-radius:12px;font-size:13px}
+  #calendarView .selected-day-toolbar{padding:15px;border-radius:17px}
+  #calendarView .selected-day-result{padding:15px;border-radius:17px}
+}
+@media(max-width:390px){
+  #calendarView > .panel{padding:13px;gap:11px}
+  #calendarView .calendar{gap:4px}
+  #calendarView .day{min-height:47px;padding:6px 5px 5px;border-radius:10px;font-size:12px}
+  #calendarView .dayname{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #calendarView .calendar-head button,#calendarView .day{transition:none!important}
+}
+</style>
+
 </head>
 <body><div class="cosmos-scene" id="cosmosScene" aria-hidden="true"></div><main class="shell">
 <header class="top"><div class="brand"><span class="brand-mark">✦</span><span class="brand-name">COSMOS<small>WAYWHALES</small></span></div><div class="date-pill" id="todayLabel"></div></header>
