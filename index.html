@@ -4782,4 +4782,236 @@ body nav.nav button.active .nav-icon svg{stroke:#a8e3d0!important;stroke-width:1
 }
 </style>
 
+
+<style id="cosmos-seasonal-atmosphere-v1">
+/* Subtle seasonal canvas lives inside the scene layer: never blocks controls or text. */
+#cosmosScene .cosmos-seasonal-canvas{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;z-index:1!important;pointer-events:none!important;
+  opacity:.76;mix-blend-mode:screen;
+}
+#cosmosScene[data-season="spring"]{--season-glow:rgba(231,163,197,.12)}
+#cosmosScene[data-season="summer"]{--season-glow:rgba(246,203,133,.13)}
+#cosmosScene[data-season="autumn"]{--season-glow:rgba(220,150,92,.13)}
+#cosmosScene[data-season="winter"]{--season-glow:rgba(169,208,244,.13)}
+#cosmosScene .cosmos-seasonal-canvas{filter:drop-shadow(0 0 2px var(--season-glow))}
+@media(prefers-reduced-motion:reduce){
+  #cosmosScene .cosmos-seasonal-canvas{opacity:.24!important;filter:none!important}
+}
+</style>
+<script id="cosmos-seasonal-atmosphere-v1">
+(()=>{
+'use strict';
+try{
+ const scene=document.getElementById('cosmosScene');
+ if(!scene||scene.dataset.seasonFxMounted==='true')return;
+ scene.dataset.seasonFxMounted='true';
+ const reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const canvas=document.createElement('canvas');
+ canvas.className='cosmos-seasonal-canvas';
+ canvas.setAttribute('aria-hidden','true');
+ scene.appendChild(canvas);
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx)return;
+ let w=0,h=0,dpr=1,raf=0,last=0,elapsed=0;
+ let activeDate=new Date(),season='winter',particles=[],rainDrops=[],bursts=[];
+ let rainEpoch=performance.now(),lastCelebrated='';
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ function seasonFor(d){
+  const m=d.getMonth()+1;
+  return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter';
+ }
+ function colors(){
+  return season==='spring'?['#f1b7d0','#e9d7f0','#f7d6a7','#c4ead2']:
+   season==='summer'?['#f6d58c','#fff0b8','#b7ebcf','#c7dfff']:
+   season==='autumn'?['#e7a05d','#c97848','#d5b46c','#a9c2a0']:
+   ['#d7efff','#b9d9f1','#eef7ff','#c5e7dc'];
+ }
+ function resize(){
+  const rect=scene.getBoundingClientRect();
+  w=Math.max(1,Math.round(rect.width||innerWidth));
+  h=Math.max(1,Math.round(rect.height||innerHeight));
+  dpr=Math.min(1.5,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  seedParticles();
+  if(reduce)drawStatic();
+  else wake();
+ }
+ function seedParticles(){
+  const count=Math.max(22,Math.min(54,Math.round(w/17)));
+  particles=Array.from({length:count},(_,i)=>({
+   x:rand(0,w),y:rand(0,h),size:rand(2.2,5.2),speed:rand(.22,.72),
+   drift:rand(5,24),phase:rand(0,Math.PI*2),rot:rand(0,Math.PI*2),
+   spin:rand(-.7,.7),alpha:rand(.30,.78),scale:rand(.7,1.35),shape:i%5
+  }));
+  rainDrops=Array.from({length:Math.max(28,Math.min(72,Math.round(w/12)))},()=>({
+   x:rand(0,w),y:rand(0,h),len:rand(8,18),speed:rand(420,760),alpha:rand(.10,.27)
+  }));
+ }
+ function setDate(d){
+  if(!(d instanceof Date)||Number.isNaN(d.getTime()))return;
+  activeDate=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const next=seasonFor(activeDate);
+  if(next!==season){season=next;scene.dataset.season=season;seedParticles();if(reduce)drawStatic();}
+ }
+ function seasonParticle(p,t){
+  const sway=Math.sin(t*.00045+p.phase)*p.drift;
+  const y=p.y;
+  ctx.save();ctx.translate(p.x+sway,y);ctx.rotate(p.rot+Math.sin(t*.00035+p.phase)*.45);
+  ctx.globalAlpha=p.alpha;
+  if(season==='winter'){
+   ctx.fillStyle='#e2f3ff';ctx.shadowColor='#d7efff';ctx.shadowBlur=9;
+   ctx.beginPath();ctx.arc(0,0,p.size*p.scale,0,Math.PI*2);ctx.fill();
+   if(p.size>4){ctx.strokeStyle='rgba(240,249,255,.75)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-p.size*1.7,0);ctx.lineTo(p.size*1.7,0);ctx.moveTo(0,-p.size*1.7);ctx.lineTo(0,p.size*1.7);ctx.stroke();}
+  }else if(season==='spring'){
+   ctx.fillStyle=colors()[p.shape%4];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;
+   ctx.beginPath();ctx.ellipse(0,0,p.size*1.55,p.size*.72,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='rgba(255,244,221,.85)';ctx.beginPath();ctx.arc(0,0,1.05,0,Math.PI*2);ctx.fill();
+  }else if(season==='summer'){
+   if(p.shape%4===0){
+    ctx.fillStyle='#f8d990';ctx.shadowColor='#f5cb79';ctx.shadowBlur=12;
+    ctx.beginPath();ctx.arc(0,0,p.size*.75,0,Math.PI*2);ctx.fill();
+   }else{
+    const c=colors()[p.shape%4];ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=8;
+    for(let k=0;k<5;k++){const a=k*Math.PI*2/5;ctx.beginPath();ctx.ellipse(Math.cos(a)*p.size*.85,Math.sin(a)*p.size*.85,p.size*.55,p.size*.95,a,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle='#f2d18a';ctx.beginPath();ctx.arc(0,0,p.size*.38,0,Math.PI*2);ctx.fill();
+   }
+  }else{
+   const c=colors()[p.shape%4];ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=5;
+   ctx.beginPath();ctx.moveTo(0,-p.size*1.5);
+   ctx.quadraticCurveTo(p.size*1.8,-p.size*.7,p.size*1.1,p.size*.6);
+   ctx.quadraticCurveTo(0,p.size*1.7,-p.size*1.1,p.size*.6);
+   ctx.quadraticCurveTo(-p.size*1.8,-p.size*.7,0,-p.size*1.5);ctx.fill();
+   ctx.strokeStyle='rgba(255,239,205,.45)';ctx.lineWidth=.7;
+   ctx.beginPath();ctx.moveTo(0,-p.size*1.2);ctx.lineTo(0,p.size*1.3);ctx.stroke();
+  }
+  ctx.restore();
+ }
+ function drawRain(t){
+  const cycle=(t-rainEpoch)%92000;
+  const envelope=cycle<9000?1:cycle<13000?(13000-cycle)/4000:0;
+  if(envelope<=0)return;
+  ctx.save();ctx.lineWidth=1;
+  for(const p of rainDrops){
+   const yy=(p.y+(t-rainEpoch)*p.speed/1000)%(h+30)-15;
+   const xx=(p.x+yy*.045)%w;
+   ctx.globalAlpha=p.alpha*envelope;ctx.strokeStyle='#b8dfee';
+   ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-3,yy+p.len);ctx.stroke();
+  }
+  ctx.restore();
+ }
+ function burst(x,y,start){
+  const palette=['#f4d394','#9ee8d2','#c6c1ff','#f4f6ed','#f2a9b7'];
+  const n=34;
+  bursts.push({x,y,start,duration:1750,parts:Array.from({length:n},(_,i)=>{
+   const a=i/n*Math.PI*2+rand(-.06,.06),speed=rand(45,150);
+   return {a,speed,size:rand(1.1,2.4),color:palette[i%palette.length],tw:rand(0,Math.PI*2)};
+  })});
+ }
+ function celebrate(){
+  const now=performance.now();
+  burst(rand(w*.2,w*.8),rand(h*.17,h*.43),now);
+  burst(rand(w*.22,w*.78),rand(h*.18,h*.48),now+360);
+  wake();
+ }
+ function drawFireworks(t){
+  bursts=bursts.filter(b=>t-b.start<b.duration);
+  for(const b of bursts){
+   const age=Math.max(0,t-b.start),p=Math.min(1,age/b.duration);
+   const ease=1-Math.pow(1-p,2.3);
+   for(const s of b.parts){
+    const distance=s.speed*ease;
+    const x=b.x+Math.cos(s.a)*distance;
+    const y=b.y+Math.sin(s.a)*distance+age*.018;
+    ctx.globalAlpha=(1-p)*.92;
+    ctx.fillStyle=s.color;ctx.shadowColor=s.color;ctx.shadowBlur=9;
+    ctx.beginPath();ctx.arc(x,y,s.size*(1-p*.45),0,Math.PI*2);ctx.fill();
+    if(p<.24){ctx.globalAlpha=(1-p)*.18;ctx.beginPath();ctx.arc(x,y,s.size*4,0,Math.PI*2);ctx.fill();}
+   }
+  }
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+ }
+ function draw(t){
+  ctx.clearRect(0,0,w,h);
+  if(season==='summer'){
+   const g=ctx.createRadialGradient(w*.82,h*.13,2,w*.82,h*.13,Math.max(w,h)*.48);
+   g.addColorStop(0,'rgba(255,218,153,.075)');g.addColorStop(1,'rgba(255,218,153,0)');
+   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  }
+  for(const p of particles){
+   const speed=season==='winter'?p.speed*30:season==='spring'?p.speed*22:season==='summer'?-p.speed*10:p.speed*24;
+   p.y+=speed*(t-(p.last||t))/1000;
+   p.last=t;
+   p.x+=Math.sin(t*.00035+p.phase)*.08;
+   p.rot+=p.spin*.002;
+   if(season==='summer'&&p.y< -18)p.y=h+18;
+   else if(p.y>h+20)p.y=-18;
+   if(p.x< -20)p.x=w+15;if(p.x>w+20)p.x=-15;
+   seasonParticle(p,t);
+  }
+  if(season!=='winter')drawRain(t);
+  drawFireworks(t);
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+ }
+ function drawStatic(){
+  if(!w||!h)return;
+  ctx.clearRect(0,0,w,h);
+  particles.slice(0,Math.min(12,particles.length)).forEach(p=>seasonParticle(p,0));
+ }
+ function frame(now){
+  raf=0;
+  if(document.hidden)return;
+  if(now-last<42){raf=requestAnimationFrame(frame);return;}
+  const delta=last?Math.min(80,now-last):42;last=now;
+  elapsed+=delta;draw(now);
+  raf=requestAnimationFrame(frame);
+ }
+ function wake(){
+  if(reduce||document.hidden||raf)return;
+  last=0;raf=requestAnimationFrame(frame);
+ }
+ function onVisibility(){
+  if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
+  else wake();
+ }
+ scene.dataset.season=seasonFor(activeDate);season=seasonFor(activeDate);
+ resize();
+ if(!reduce)wake();
+ window.addEventListener('resize',resize,{passive:true});
+ document.addEventListener('visibilitychange',onVisibility);
+ // The seasonal layer follows the date chosen in the real COSMOS calendar.
+ document.addEventListener('click',e=>{
+  const day=e.target&&e.target.closest?e.target.closest('#calendarGrid [data-daypick]'):null;
+  if(!day)return;
+  const key=day.getAttribute('data-daypick');
+  const parts=(key||'').split('-').map(Number);
+  if(parts.length!==3||!parts[0]||!parts[1]||!parts[2])return;
+  const picked=new Date(parts[0],parts[1]-1,parts[2]);
+  setDate(picked);
+  const isNewYear=(parts[1]===12&&parts[2]===31)||(parts[1]===1&&parts[2]===1);
+  const isHoliday=day.classList.contains('holiday-day');
+  if((isNewYear||isHoliday)&&key!==lastCelebrated){
+   lastCelebrated=key;
+   if(!reduce)celebrate();
+  }
+ },true);
+ // New Year's celebration on the actual holiday; decorative fireworks, not a forecast.
+ const mm=activeDate.getMonth()+1,dd=activeDate.getDate();
+ if(!reduce&&((mm===12&&dd===31)||(mm===1&&dd===1)))celebrate();
+ // A short atmospheric shower appears on launch and returns occasionally.
+ // Rain is a visual ambience only; it does not represent live weather data.
+ window.cosmosSeasonFX={
+  celebrate,
+  setDate:(iso)=>{
+   const a=String(iso||'').split('-').map(Number);
+   if(a.length===3&&a.every(Number.isFinite))setDate(new Date(a[0],a[1]-1,a[2]));
+  },
+  getSeason:()=>season
+ };
+}catch(error){console.warn('COSMOS seasonal effects unavailable:',error);}
+})();
+</script>
+
 </body></html>
