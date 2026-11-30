@@ -2082,7 +2082,7 @@ main.shell>.top{position:relative!important;z-index:5!important;padding-right:96
 document.head.appendChild(style);
 const toggle=document.createElement('button');toggle.id='cosmosLanguageToggle';toggle.type='button';toggle.setAttribute('aria-label','Выбрать язык');toggle.setAttribute('aria-expanded','false');
 const menu=document.createElement('div');menu.id='cosmosLanguageMenu';menu.hidden=true;menu.setAttribute('role','menu');
-const names={ru:'Русский',kk:'Қазақша',uk:'Українська',en:'English'};
+const names={ru:'🇷🇺 Русский',kk:'🇰🇿 Қазақша',uk:'🇺🇦 Українська',en:'🇬🇧 English'};
 Object.entries(names).forEach(([lang,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.lang=lang;b.setAttribute('role','menuitem');b.addEventListener('click',()=>setLanguage(lang));menu.appendChild(b)});
 toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.lang===current)))});
 document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==toggle&&!toggle.contains(e.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}});
@@ -4412,6 +4412,373 @@ main.shell>.top .brand-mark::first-letter{
     height:40px!important;min-height:40px!important;
     border-radius:11px!important;font-size:19px!important;
   }
+}
+</style>
+
+
+<style id="cosmos-premium-redesign-v4">
+/* COSMOS premium visual system — preserve existing app structure and behavior. */
+:root{
+  --cosmos-ink:#edf6f2;
+  --cosmos-muted:rgba(202,224,216,.76);
+  --cosmos-line:rgba(204,232,224,.16);
+  --cosmos-glass:linear-gradient(145deg,rgba(38,76,87,.79),rgba(10,34,50,.91));
+  --cosmos-mint:#9ce0ca;
+  --cosmos-teal:#4eaa9f;
+  --cosmos-deep:#0a1f2d;
+}
+html,body{background-color:#091c29!important}
+body{
+  color:var(--cosmos-ink)!important;
+  background:
+    radial-gradient(ellipse at 13% 7%,rgba(46,103,119,.38),transparent 36%),
+    radial-gradient(ellipse at 88% 42%,rgba(63,67,108,.20),transparent 36%),
+    linear-gradient(145deg,#102d39 0%,#091d2b 57%,#111c33 100%)!important;
+  -webkit-font-smoothing:antialiased;
+}
+main.shell{
+  width:min(100%,1080px);
+  padding-left:clamp(12px,2.2vw,24px)!important;
+  padding-right:clamp(12px,2.2vw,24px)!important;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
+}
+main.shell>.top{
+  min-height:58px;
+  margin-bottom:clamp(16px,3vw,25px)!important;
+  padding:4px 94px 4px 2px!important;
+}
+main.shell>.top .brand{gap:12px!important;color:#f3faf6!important}
+main.shell>.top .brand-mark{
+  flex:0 0 54px!important;width:54px!important;height:54px!important;
+  border:1px solid rgba(218,241,231,.25)!important;
+  background:linear-gradient(145deg,rgba(106,179,166,.42),rgba(22,70,83,.74))!important;
+  color:#f1e7bf!important;
+  box-shadow:0 8px 22px rgba(0,8,18,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+main.shell>.top .brand-name{color:#f5faf7!important;letter-spacing:.055em}
+main.shell>.top .brand-name small{color:rgba(209,229,220,.75)!important;letter-spacing:.25em!important}
+
+/* Language selector stays in the header, away from the three main destinations. */
+main.shell>.top{padding-right:102px!important}
+#cosmosLanguageToggle{
+  position:absolute!important;right:1px!important;top:50%!important;bottom:auto!important;
+  transform:translateY(-50%)!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;min-width:82px!important;min-height:42px!important;
+  padding:0 13px!important;border-radius:999px!important;
+  border:1px solid rgba(190,229,219,.27)!important;
+  color:#f1faf5!important;-webkit-text-fill-color:#f1faf5!important;
+  background:linear-gradient(145deg,rgba(62,123,129,.43),rgba(12,43,59,.78))!important;
+  box-shadow:0 6px 18px rgba(0,8,17,.20),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.3)!important;
+  backdrop-filter:blur(18px) saturate(1.3)!important;
+  font:650 13px/1 system-ui,-apple-system,sans-serif!important;
+}
+#cosmosLanguageToggle span:first-child{font-size:16px!important;line-height:1}
+#cosmosLanguageToggle::after{content:"⌄";margin-left:1px;color:rgba(226,244,235,.70);font-size:13px}
+#cosmosLanguageMenu{
+  position:absolute!important;right:0!important;top:calc(100% + 8px)!important;bottom:auto!important;
+  z-index:10020!important;width:210px!important;padding:7px!important;
+  border:1px solid rgba(200,232,222,.22)!important;border-radius:18px!important;
+  background:linear-gradient(155deg,rgba(35,75,87,.97),rgba(8,31,47,.985))!important;
+  box-shadow:0 18px 42px rgba(0,7,16,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.35)!important;
+  backdrop-filter:blur(24px) saturate(1.35)!important;
+}
+#cosmosLanguageMenu[hidden]{display:none!important}
+#cosmosLanguageMenu button{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:46px!important;padding:10px 12px!important;
+  border:1px solid transparent!important;border-radius:12px!important;
+  color:#eaf5f0!important;-webkit-text-fill-color:#eaf5f0!important;
+  background:transparent!important;text-align:left!important;
+  font:550 14px/1.25 system-ui,-apple-system,sans-serif!important;
+}
+#cosmosLanguageMenu button[aria-current="true"]{
+  color:#f7fcf8!important;background:rgba(105,187,166,.20)!important;
+  border-color:rgba(164,225,202,.23)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+#cosmosLanguageMenu button:active{background:rgba(105,187,166,.27)!important}
+
+/* Welcome card: calmer hierarchy, consistent glass, balanced progress. */
+body[data-cosmos-theme] .hero,
+.hero{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(205,233,225,.24)!important;
+  border-radius:27px!important;
+  padding:clamp(20px,3.5vw,30px)!important;
+  color:#f2f8f5!important;
+  background:
+    radial-gradient(ellipse at 92% 7%,rgba(225,200,148,.13),transparent 34%),
+    linear-gradient(132deg,rgba(41,91,101,.84),rgba(12,39,56,.93) 62%,rgba(39,44,72,.89))!important;
+  box-shadow:0 18px 48px rgba(0,7,17,.25),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.25)!important;
+  backdrop-filter:blur(22px) saturate(1.25)!important;
+}
+.hero:after{
+  border-color:rgba(222,207,163,.18)!important;
+  box-shadow:0 0 0 26px rgba(255,255,255,.035),0 0 0 54px rgba(255,255,255,.02)!important;
+}
+.hero .eyebrow{color:rgba(212,235,224,.77)!important;letter-spacing:1.8px!important}
+.hero h1{
+  color:#f5faf6!important;
+  font-size:clamp(29px,5.4vw,42px)!important;
+  line-height:1.12!important;letter-spacing:-.55px;
+}
+.hero p{color:rgba(224,239,232,.86)!important;line-height:1.48}
+.hero-progress-wrap{min-width:100px!important}
+.hero .progress-ring{
+  color:#f4faf6!important;
+  border-color:rgba(220,238,228,.24)!important;
+  border-top-color:#e2c68c!important;
+  border-right-color:#86d7c2!important;
+  box-shadow:0 0 22px rgba(119,205,183,.09),inset 0 0 18px rgba(255,255,255,.035)!important;
+}
+.hero-progress-caption{color:rgba(213,232,222,.79)!important}
+.daily-quote{
+  margin-top:22px!important;padding:17px 18px 14px!important;
+  border:1px solid rgba(205,232,224,.16)!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(8,31,45,.35),rgba(10,29,45,.19))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+.quote-label{color:rgba(226,241,234,.86)!important;letter-spacing:.04em}
+.daily-quote blockquote{color:#f1f7f3!important;font-size:clamp(17px,4.3vw,22px)!important;line-height:1.42!important}
+.quote-signature{color:rgba(202,224,215,.73)!important;letter-spacing:1.4px!important}
+
+/* Panels and dashboard grid. */
+#homeView .grid{grid-template-columns:minmax(0,1.28fr) minmax(260px,.72fr)!important;gap:16px!important}
+.panel,.profile-card,.profile-edit-panel,.push-settings-card,.ai-launcher{
+  color:#eaf4f0!important;
+  background:var(--cosmos-glass)!important;
+  border:1px solid var(--cosmos-line)!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 32px rgba(0,8,18,.18),inset 0 1px 0 rgba(245,252,248,.075)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.22)!important;
+  backdrop-filter:blur(20px) saturate(1.22)!important;
+}
+.panel h2,.profile-card h2{color:#f1f8f4!important}
+.panel .sub,.panel .hint,.profile-card .sub,.profile-card .hint{color:var(--cosmos-muted)!important}
+.section-head{align-items:center!important;gap:12px!important}
+.plan-section-head h2{font-size:clamp(25px,4vw,31px)!important;letter-spacing:-.3px}
+.plan-section-head .sub{margin-top:3px!important}
+#homeView .panel{padding:clamp(15px,2.4vw,22px)!important}
+#homeView .stat{
+  color:#edf7f2!important;
+  background:rgba(7,28,43,.40)!important;
+  border:1px solid rgba(202,230,221,.14)!important;
+  border-radius:15px!important;
+}
+#homeView .stat strong{color:#eef6e7!important}
+#homeView .stat span,#homeView .stat .stat-open-hint{color:rgba(197,221,211,.77)!important}
+#homeView .stat-button{background:rgba(52,106,110,.26)!important}
+#homeView .ai-launcher{padding:18px!important}
+.ai-launcher-mark{color:#e6d5a4!important}
+.ai-launcher h3{color:#eff8f3!important}
+.ai-launcher p,.ai-launcher-note{color:rgba(202,224,216,.78)!important}
+
+/* Segmented day picker: active state is bright enough but does not look like a white button. */
+#homeView .plan-day-switch{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;width:100%!important;min-width:0!important;
+  padding:5px!important;margin:0 0 15px!important;
+  border:1px solid rgba(203,231,222,.17)!important;border-radius:17px!important;
+  background:rgba(5,27,42,.57)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+#homeView .plan-day-switch button{
+  min-width:0!important;min-height:43px!important;padding:7px 3px!important;
+  border:1px solid transparent!important;border-radius:12px!important;
+  color:rgba(212,231,222,.78)!important;background:transparent!important;
+  font-size:clamp(10px,2.9vw,13px)!important;font-weight:600!important;
+  white-space:normal!important;line-height:1.2!important;
+}
+#homeView .plan-day-switch button.active{
+  color:#f6fbf8!important;
+  border-color:rgba(186,232,213,.28)!important;
+  background:linear-gradient(135deg,rgba(81,174,157,.66),rgba(34,111,122,.78))!important;
+  box-shadow:0 4px 12px rgba(0,8,17,.18),inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+
+/* Main action buttons and supplement cards. */
+body[data-cosmos-theme] .btn,
+#homeView .btn{
+  color:#f5fbf7!important;-webkit-text-fill-color:#f5fbf7!important;
+  background:linear-gradient(135deg,#4ba99e,#247783)!important;
+  border:1px solid rgba(174,231,215,.30)!important;
+  border-radius:13px!important;
+  box-shadow:0 5px 15px rgba(0,8,18,.18),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  font-weight:700!important;
+}
+body[data-cosmos-theme] .btn.secondary,#homeView .btn.secondary{
+  color:#e7f6ed!important;-webkit-text-fill-color:#e7f6ed!important;
+  background:linear-gradient(135deg,rgba(89,166,151,.38),rgba(32,103,116,.55))!important;
+}
+body[data-cosmos-theme] .btn.ghost,#homeView .btn.ghost{
+  color:#e6f3ed!important;-webkit-text-fill-color:#e6f3ed!important;
+  background:rgba(8,33,48,.48)!important;
+  border-color:rgba(204,231,223,.22)!important;box-shadow:none!important;
+}
+#homeView #todayList{display:grid;gap:10px;min-width:0;width:100%}
+#homeView #todayList>.supp{
+  position:relative;display:flex;align-items:center;gap:11px;
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  padding:13px!important;overflow:hidden;
+  border:1px solid rgba(204,232,224,.17)!important;border-radius:17px!important;
+  color:#edf6f2!important;
+  background:linear-gradient(145deg,rgba(47,87,96,.72),rgba(11,38,54,.86))!important;
+  box-shadow:0 7px 20px rgba(0,8,17,.16),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+#homeView #todayList>.supp.done{
+  border-color:rgba(132,216,189,.27)!important;
+  background:linear-gradient(145deg,rgba(34,94,88,.70),rgba(10,48,57,.84))!important;
+}
+#homeView #todayList>.supp .supp-icon{
+  flex:0 0 42px;width:42px;height:42px;border-radius:13px!important;
+  color:#f2e6b7!important;background:rgba(113,180,160,.17)!important;
+  border:1px solid rgba(208,235,220,.15)!important;
+}
+#homeView #todayList>.supp .supp-main{flex:1 1 0;min-width:0;overflow:hidden}
+#homeView #todayList>.supp .supp-name{
+  color:#f1f8f4!important;font-size:15px!important;font-weight:700!important;
+  line-height:1.28!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+#homeView #todayList>.supp .supp-meta{
+  color:rgba(201,225,216,.79)!important;font-size:12px!important;
+  line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+#homeView #todayList>.supp>.check{
+  flex:0 0 36px;width:36px;height:36px;
+  color:#e8f7ef!important;background:rgba(7,31,46,.62)!important;
+  border:1px solid rgba(198,231,219,.31)!important;
+}
+#homeView #todayList>.supp>.check.on{
+  color:#082d31!important;background:linear-gradient(145deg,#a7e6c9,#5fbfae)!important;
+  border-color:rgba(179,239,214,.68)!important;
+}
+#homeView #todayList>.supp>.actions{
+  display:flex;align-items:center;justify-content:flex-end;
+  flex:0 0 auto;gap:6px!important;margin:0!important;min-width:0;
+}
+#homeView #todayList>.supp>.actions .icon-btn{
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  height:38px!important;min-height:38px!important;padding:0!important;
+  border:1px solid rgba(177,231,216,.38)!important;border-radius:11px!important;
+  color:#f5fbf7!important;-webkit-text-fill-color:#f5fbf7!important;
+  background:linear-gradient(145deg,rgba(80,164,153,.74),rgba(24,91,109,.90))!important;
+  box-shadow:0 4px 12px rgba(0,8,18,.20),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  opacity:1!important;font-size:18px!important;line-height:1!important;font-weight:700!important;
+}
+#homeView #todayList>.supp>.actions .icon-btn:active{transform:scale(.96)}
+#homeView .home-reminder-shortcut{margin-top:13px!important}
+
+/* Bottom navigation: preserve three sections, remove the long underline, soften active state. */
+body nav.nav{
+  min-height:calc(68px + env(safe-area-inset-bottom,0px))!important;
+  height:calc(68px + env(safe-area-inset-bottom,0px))!important;
+  padding:4px 12px calc(4px + env(safe-area-inset-bottom,0px))!important;
+  gap:6px!important;
+  background:linear-gradient(180deg,rgba(16,48,61,.91),rgba(6,27,41,.97))!important;
+  border-top:1px solid rgba(207,234,225,.17)!important;
+  box-shadow:0 -6px 22px rgba(0,8,17,.17)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.3)!important;
+  backdrop-filter:blur(22px) saturate(1.3)!important;
+}
+body nav.nav button,body nav.nav button.active{
+  position:relative!important;flex:1 1 0!important;min-width:0!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  padding:4px 3px!important;margin:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;border:1px solid transparent!important;border-radius:15px!important;
+  background:transparent!important;box-shadow:none!important;
+  color:rgba(218,234,227,.72)!important;
+  font:550 12px/1.1 system-ui,-apple-system,sans-serif!important;
+}
+body nav.nav button.active{
+  color:#f4faf6!important;font-weight:750!important;
+  background:linear-gradient(145deg,rgba(76,153,147,.19),rgba(55,115,132,.11))!important;
+  border-color:rgba(179,226,213,.12)!important;
+}
+body nav.nav button.active::after{display:none!important;content:none!important}
+body nav.nav .nav-icon{
+  width:27px!important;height:27px!important;flex:0 0 27px!important;
+  display:grid!important;place-items:center!important;transform:none!important;
+}
+body nav.nav .nav-icon svg{
+  width:26px!important;height:26px!important;stroke-width:1.65!important;
+}
+body nav.nav button.active .nav-icon svg{stroke:#a8e3d0!important;stroke-width:1.9!important}
+@media(max-width:390px){
+  body nav.nav{padding-left:8px!important;padding-right:8px!important}
+  body nav.nav button,body nav.nav button.active{font-size:11px!important}
+}
+
+/* Profile and dialogs use the same calm contrast language. */
+#profileView .profile-intro h2{color:#f3faf6!important}
+#profileView .profile-intro p{color:rgba(204,226,216,.76)!important}
+#profileView .profile-card .field label{color:rgba(208,229,220,.82)!important}
+#profileView .profile-card .field input,
+#profileView .profile-card .field select{
+  color:#f0f7f3!important;background:rgba(5,27,42,.62)!important;
+  border:1px solid rgba(202,231,221,.20)!important;border-radius:12px!important;
+}
+.dialog{color:#203a30!important}
+
+/* Small-screen layout: keep every interactive element inside the viewport. */
+@media(max-width:720px){
+  main.shell{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  main.shell>.top{min-height:52px;margin-bottom:17px!important;padding-right:94px!important}
+  main.shell>.top .brand-mark{width:48px!important;height:48px!important;flex-basis:48px!important;font-size:27px!important;border-radius:16px!important}
+  main.shell>.top .brand-name{font-size:20px!important}
+  #cosmosLanguageToggle{min-width:78px!important;min-height:40px!important;padding:0 10px!important;font-size:12px!important}
+  #cosmosLanguageMenu{width:min(210px,calc(100vw - 28px))!important}
+  .hero{padding:19px!important;border-radius:22px!important}
+  .hero-row{align-items:flex-start!important;gap:12px!important}
+  .hero-row>div:first-child{min-width:0;flex:1 1 auto}
+  .hero h1{font-size:clamp(27px,7vw,34px)!important;overflow-wrap:anywhere}
+  .hero p{font-size:14px!important}
+  .hero-progress-wrap{min-width:84px!important;max-width:94px}
+  .hero .progress-ring{width:68px!important;height:68px!important;font-size:16px!important;border-width:4px!important}
+  .hero-progress-caption{font-size:10px!important;max-width:94px!important}
+  .daily-quote{margin-top:17px!important;padding:14px!important}
+  #homeView .grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #homeView .grid>.panel{padding:15px!important;border-radius:19px!important}
+  .plan-section-head{margin-bottom:13px!important}
+  #homeView .plan-day-switch{margin-bottom:12px!important}
+  #homeView .plan-day-switch button{min-height:41px!important;font-size:clamp(10px,2.7vw,12px)!important}
+  #homeView #todayList>.supp{
+    display:grid!important;
+    grid-template-columns:40px minmax(0,1fr) 36px!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;gap:8px 9px!important;
+    padding:11px!important;
+  }
+  #homeView #todayList>.supp>.supp-icon{grid-column:1;grid-row:1;width:40px;height:40px;flex-basis:40px}
+  #homeView #todayList>.supp>.supp-main{grid-column:2;grid-row:1;min-width:0}
+  #homeView #todayList>.supp>.check{grid-column:3;grid-row:1;justify-self:center}
+  #homeView #todayList>.supp>.actions{
+    grid-column:2/4;grid-row:2;justify-self:end;width:auto;max-width:100%;
+    flex-wrap:wrap;gap:7px!important;
+  }
+  #homeView #todayList>.supp>.actions .icon-btn{
+    flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+    height:38px!important;min-height:38px!important;
+  }
+  .ai-launcher{gap:12px!important}
+}
+@media(max-width:390px){
+  main.shell{padding-left:10px!important;padding-right:10px!important}
+  main.shell>.top{padding-right:88px!important}
+  #homeView .plan-day-switch{gap:3px!important;padding:4px!important}
+  #homeView .plan-day-switch button{padding:6px 1px!important;letter-spacing:-.15px}
+  #homeView #todayList>.supp{grid-template-columns:36px minmax(0,1fr) 34px!important;gap:7px!important;padding:9px!important}
+  #homeView #todayList>.supp>.supp-icon{width:36px;height:36px;flex-basis:36px}
+  #homeView #todayList>.supp>.check{width:34px;height:34px;flex-basis:34px}
+  #homeView #todayList>.supp>.actions .icon-btn{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.panel,.supp,body nav.nav button{transition:none!important;animation:none!important}
 }
 </style>
 
