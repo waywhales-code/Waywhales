@@ -4367,4 +4367,52 @@ main.shell>.top .brand-mark::first-letter{
 }
 </style>
 
+
+<style id="cosmos-home-action-buttons-contrast">
+/* Keep supplement action controls legible on the dark glass cards. */
+#homeView #todayList .supp>.actions .icon-btn,
+#calendarView #dayHistory .supp>.actions .icon-btn{
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  border:1px solid rgba(174,229,215,.38)!important;
+  border-radius:12px!important;
+  color:#f3fbf7!important;
+  -webkit-text-fill-color:#f3fbf7!important;
+  background:linear-gradient(145deg,rgba(91,177,163,.76),rgba(31,104,119,.88))!important;
+  box-shadow:0 4px 12px rgba(0,9,18,.22),inset 0 1px 0 rgba(255,255,255,.17)!important;
+  opacity:1!important;
+  font-size:20px!important;
+  font-weight:650!important;
+  line-height:1!important;
+  text-shadow:0 1px 2px rgba(0,20,25,.25)!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+#homeView #todayList .supp>.actions .icon-btn:active,
+#calendarView #dayHistory .supp>.actions .icon-btn:active{
+  transform:scale(.96);
+  background:linear-gradient(145deg,rgba(112,200,181,.88),rgba(39,127,137,.94))!important;
+}
+#homeView #todayList .supp>.actions,
+#calendarView #dayHistory .supp>.actions{
+  align-items:center!important;
+  gap:8px!important;
+}
+@media(max-width:430px){
+  #homeView #todayList .supp>.actions .icon-btn,
+  #calendarView #dayHistory .supp>.actions .icon-btn{
+    flex-basis:40px!important;width:40px!important;min-width:40px!important;
+    height:40px!important;min-height:40px!important;
+    border-radius:11px!important;font-size:19px!important;
+  }
+}
+</style>
+
 </body></html>
