@@ -761,7 +761,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </style>
 
 </head>
-<body><div class="cosmos-scene" id="cosmosScene" aria-hidden="true"><div class="cosmos-fluted-light" aria-hidden="true"></div></div><main class="shell">
+<body><div class="cosmos-scene" id="cosmosScene" data-background-mode="fluted" aria-hidden="true"><div class="cosmos-fluted-light" aria-hidden="true"></div></div><main class="shell">
 <header class="top"><div class="brand"><span class="brand-mark">✦</span><span class="brand-name">COSMOS<small>WAYWHALES</small></span></div><div class="date-pill" id="todayLabel"></div></header>
 <section class="hero"><div class="hero-row"><div><div class="eyebrow">Ваш спокойный ритм</div><h1 id="greeting">Добро пожаловать</h1><p>Маленькие шаги заботы о себе — день за днём.</p></div><div class="hero-progress-wrap"><div class="progress-ring" id="progress">0%</div><div class="hero-progress-caption" id="progressCaption">Сегодня: 0 из 0 приёмов</div></div></div><div class="daily-quote"><div class="quote-label">Мысль дня <span>✦</span></div><blockquote id="dailyQuote">Большие перемены начинаются с маленьких шагов.</blockquote><div class="quote-signature">— WAYWHALES</div></div></section>
 <section id="homeView" class="view active"><div class="grid"><div class="panel"><div class="section-head plan-section-head"><div><h2 id="planDayTitle">Сегодня</h2><p class="sub" id="todaySub">Ваш план приёма</p></div><button class="btn small" id="addBtn">＋ Добавить</button></div><div class="plan-day-switch" id="planDaySwitch" aria-label="Выбор дня"><button type="button" data-plan-offset="0" class="active">Сегодня</button><button type="button" data-plan-offset="1">Завтра</button><button type="button" data-plan-offset="2">Послезавтра</button><button type="button" data-plan-offset="3">Через 3 дня</button></div><div id="todayList" class="supp-list"></div></div><aside class="panel"><h2>Ваш ритм</h2><p class="sub">Небольшая статистика за выбранный день</p><div class="stat-grid"><div class="stat"><strong id="statDone">0</strong><span>отмечено</span></div><div class="stat"><strong id="statTotal">0</strong><span>в плане</span></div><div class="stat"><strong id="statRate">0%</strong><span>выполнение</span></div><button class="stat stat-button" id="openMarkedHistory" type="button" aria-label="Нажмите, чтобы открыть историю отметок"><strong id="statStreak">0</strong><span id="markedDaysCaption">дней с отметками</span><small class="stat-open-hint">Нажмите, чтобы посмотреть историю ↗</small></button></div><p class="hint" style="margin-top:15px">Отмечайте приём по своему плану. Приложение не заменяет рекомендации врача.</p></aside></div><div class="panel ai-launcher"><div class="ai-launcher-mark">✦</div><div class="ai-launcher-copy"><div class="ai-launcher-kicker">COSMOS AI</div><h3>Ваш помощник на каждый день</h3><p>Можно спросить о чём угодно — объяснит, поддержит и поможет найти следующий шаг.</p></div><button class="btn ai-open-button" id="openAiChat" type="button">Открыть помощника</button><span class="ai-launcher-note" id="aiLauncherStatus">ИИ-помощник подключён</span></div>
@@ -4804,7 +4804,7 @@ body nav.nav button.active .nav-icon svg{stroke:#a8e3d0!important;stroke-width:1
 'use strict';
 try{
  const scene=document.getElementById('cosmosScene');
- if(!scene||scene.dataset.seasonFxMounted==='true')return;
+ if(!scene||scene.dataset.backgroundMode==='fluted'||scene.dataset.seasonFxMounted==='true')return;
  scene.dataset.seasonFxMounted='true';
  const reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const canvas=document.createElement('canvas');
@@ -5357,21 +5357,23 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
  radial-gradient(ellipse 15% 70% at 51% 48%,var(--fluted-mint),transparent 100%),
  radial-gradient(ellipse 12% 65% at 84% 48%,var(--fluted-violet),transparent 100%);
  opacity:.58;
- animation:cosmos-fluted-drift-v1 28s ease-in-out infinite alternate;
+ animation:cosmos-fluted-drift-v1 28s ease-in-out infinite;
 }
 #cosmosScene[data-theme="galaxy"] > .cosmos-fluted-light{--fluted-violet:rgba(149,110,211,.23)}
 #cosmosScene[data-theme="forest"] > .cosmos-fluted-light{--fluted-mint:rgba(107,183,148,.24)}
 #cosmosScene[data-theme="sunrise"] > .cosmos-fluted-light{--fluted-violet:rgba(192,151,109,.17)}
 @keyframes cosmos-fluted-drift-v1{
- from{transform:translateX(-5%);opacity:.40}
- 50%{opacity:.67}
- to{transform:translateX(5%);opacity:.48}
+ 0%,100%{transform:translateX(-7%);opacity:.46}
+ 50%{transform:translateX(7%);opacity:.76}
 }
 @media(max-width:720px){
  #cosmosScene > .cosmos-fluted-light{--fluted-rib:20px;opacity:.56}
- #cosmosScene > .cosmos-fluted-light::before{animation-duration:36s}
+ #cosmosScene > .cosmos-fluted-light::before{animation-duration:22s}
 }
-#cosmosScene[data-fluted-paused="true"] > .cosmos-fluted-light::before{animation-play-state:paused}
+#cosmosScene[data-fluted-paused="true"] > .cosmos-fluted-light::before,
+#cosmosScene[data-fluted-paused="true"]::before{animation-play-state:paused!important}
+#cosmosScene[data-background-mode="fluted"]::after{content:none!important;display:none!important;animation:none!important}
+#cosmosScene[data-background-mode="fluted"] > .cosmos-seasonal-canvas{display:none!important}
 @media(prefers-reduced-motion:reduce){
  #cosmosScene > .cosmos-fluted-light::before{animation:none;transform:none;opacity:.42}
 }
