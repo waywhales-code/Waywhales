@@ -4832,7 +4832,7 @@ try{
   const rect=scene.getBoundingClientRect();
   w=Math.max(1,Math.round(rect.width||innerWidth));
   h=Math.max(1,Math.round(rect.height||innerHeight));
-  dpr=Math.min(1.5,window.devicePixelRatio||1);
+  dpr=Math.min(w<=720?1.25:1.5,window.devicePixelRatio||1);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   seedParticles();
@@ -4942,7 +4942,7 @@ try{
   }
   for(const p of particles){
    const speed=season==='winter'?p.speed*30:season==='spring'?p.speed*22:season==='summer'?-p.speed*10:p.speed*24;
-   p.y+=speed*(t-(p.last||t))/1000;
+   p.y+=speed*Math.min(80,Math.max(0,t-(p.last||t)))/1000;
    p.last=t;
    p.x+=Math.sin(t*.00035+p.phase)*.08;
    p.rot+=p.spin*.002;
@@ -5013,5 +5013,63 @@ try{
 }catch(error){console.warn('COSMOS seasonal effects unavailable:',error);}
 })();
 </script>
+
+
+<style id="cosmos-mobile-dock-v5">
+/* Compact mobile dock: only the control row has glass; the iOS home-indicator
+   safe area belongs to the existing scene, not to a second colored plate. */
+@media (max-width:720px){
+ :root{--cosmos-dock-height:56px;--cosmos-dock-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+ body > nav.nav[aria-label]{
+  position:fixed!important;inset:auto 8px var(--cosmos-dock-bottom) 8px!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  height:var(--cosmos-dock-height)!important;min-height:var(--cosmos-dock-height)!important;max-height:var(--cosmos-dock-height)!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin:0!important;padding:0 4px!important;gap:0!important;
+  border:1px solid rgba(223,241,243,.15)!important;border-radius:19px!important;
+  background:linear-gradient(160deg,rgba(40,55,68,.67),rgba(12,25,38,.78))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.1)!important;backdrop-filter:blur(10px) saturate(1.1)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+  overflow:hidden!important;isolation:isolate!important;z-index:9999!important;
+ }
+ body > nav.nav[aria-label]::before,body > nav.nav[aria-label]::after{content:none!important;display:none!important}
+ body > nav.nav[aria-label] > button[data-view],
+ body > nav.nav[aria-label] > button[data-view].active{
+  box-sizing:border-box!important;position:relative!important;
+  flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;
+  height:54px!important;min-height:54px!important;max-height:54px!important;
+  padding:0 2px!important;margin:0!important;gap:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+  box-shadow:none!important;transform:none!important;
+  color:#cedbe0!important;font:500 12px/14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  text-align:center!important;white-space:nowrap!important;touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent;transition:color 140ms ease!important;
+ }
+ body > nav.nav[aria-label] > button[data-view].active{color:#e9fff8!important;font-weight:650!important}
+ body > nav.nav[aria-label] > button[data-view]::before,
+ body > nav.nav[aria-label] > button[data-view]::after{display:none!important;content:none!important}
+ body > nav.nav[aria-label] > button[data-view] > .nav-icon{
+  display:grid!important;place-items:center!important;position:static!important;
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  margin:0!important;padding:0!important;transform:none!important;background:none!important;box-shadow:none!important;
+ }
+ body > nav.nav[aria-label] > button[data-view] > .nav-icon svg{
+  display:block!important;width:34px!important;height:34px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;transform:none!important;
+ }
+ body > nav.nav[aria-label] > button[data-view].active > .nav-icon svg{stroke:#a8e3d0!important;stroke-width:1.85!important}
+ body > nav.nav[aria-label] > button[data-view] > span:not(.nav-icon){
+  display:block!important;position:static!important;line-height:14px!important;margin:0!important;padding:0!important;
+ }
+ body > nav.nav[aria-label] > button[data-view]:focus-visible{outline:2px solid #a8e3d0!important;outline-offset:-4px!important;border-radius:12px!important}
+ body > main.shell{padding-bottom:calc(var(--cosmos-dock-height) + var(--cosmos-dock-bottom) + 6px)!important}
+ #cosmosScene .cosmos-seasonal-canvas{filter:none!important}
+}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){
+ body > nav.nav[aria-label] > button[data-view]{transition:none!important}
+}
+</style>
 
 </body></html>
