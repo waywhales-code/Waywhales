@@ -5386,4 +5386,48 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
 })();
 </script>
 
+
+<style id="cosmos-edge-to-edge-v1">
+/* One fixed viewport on mobile. Avoid over-constrained fixed boxes
+   (inset:0 plus explicit svh/dvh heights). Decorative scene can extend
+   to the large viewport in an installed PWA; controls stay in safe area. */
+@media(max-width:720px), (display-mode:standalone) and (pointer:coarse){
+ html{
+  background:
+   repeating-linear-gradient(90deg,rgba(0,12,23,.06) 0px,rgba(151,224,232,.03) 1px,transparent 9px,rgba(0,12,23,.06) 20px),
+   radial-gradient(ellipse at 12% 20%,rgba(63,126,138,.32),transparent 42%),
+   radial-gradient(ellipse at 88% 72%,rgba(89,67,120,.24),transparent 42%),
+   radial-gradient(ellipse at 54% 6%,rgba(100,139,132,.13),transparent 36%),
+   linear-gradient(145deg,#0c2734 0%,#071b28 58%,#0d2938 100%)!important;
+  background-attachment:fixed!important;
+  width:100%!important;height:100%!important;min-height:100%!important;
+  overflow:hidden!important;
+ }
+ body{
+  position:fixed!important;inset:0!important;
+  width:auto!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  margin:0!important;background:transparent!important;
+  overflow:hidden!important;
+ }
+ #cosmosScene{
+  position:fixed!important;inset:0!important;
+  width:auto!important;height:auto!important;min-height:100%!important;
+  max-height:none!important;overflow:hidden!important;
+ }
+ body > main.shell{
+  position:fixed!important;inset:0!important;
+  width:auto!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  background:transparent!important;
+ }
+}
+@media (display-mode:standalone) and (pointer:coarse){
+ @supports(height:100lvh){
+  #cosmosScene{min-height:max(100%,100lvh)!important}
+ }
+}
+</style>
+
 </body></html>
