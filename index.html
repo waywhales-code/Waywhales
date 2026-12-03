@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b2230"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
+<meta name="theme-color" content="#0b2230"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
 <meta name="cosmos-push-endpoint" content="https://cosmos-push.waywhales.workers.dev">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png">
 <title>COSMOS ✦</title><meta name="apple-mobile-web-app-title" content="COSMOS">
@@ -5427,6 +5427,17 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
  @supports(height:100lvh){
   #cosmosScene{min-height:max(100%,100lvh)!important}
  }
+}
+</style>
+
+
+<style id="cosmos-ios-system-chrome-v2">
+/* WebKit recommends omitting the deprecated black-translucent status-bar
+   metadata. Keep a solid non-black root/body color for native chrome sampling.
+   Existing fixed-inset layout, dock sizing and animated scene are retained. */
+@media(max-width:720px), (display-mode:standalone) and (pointer:coarse){
+ html{background-color:#0b2230!important;background-attachment:scroll!important;color-scheme:dark}
+ body{background:#0b2230!important;color-scheme:dark}
 }
 </style>
 
