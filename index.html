@@ -775,7 +775,7 @@ body:has(#profileView.active) .hero{display:none!important}
 </style>
 <section id="profileView" class="view profile-layout">
 <div class="profile-intro"><span class="eyebrow">Ваше личное пространство</span><h2>Профиль</h2><p>Настройте COSMOS под свой ритм</p></div>
-<div class="panel profile-card profile-main-card"><div class="profile"><div class="avatar" id="avatar">🌱</div><div class="profile-identity"><strong id="profileName">Гость</strong><div class="hint">Ваш профиль на этом устройстве</div></div></div><input id="photoInput" type="file" accept="image/*" hidden><div class="profile-inline-actions" aria-label="Действия с профилем"><label class="profile-inline-action" for="photoInput"><span class="profile-action-icon" aria-hidden="true">＋</span><span id="photoActionLabel">Добавить фото</span></label><button class="profile-inline-action profile-remove-action" type="button" id="removePhoto" hidden><span class="profile-action-icon" aria-hidden="true">×</span><span>Удалить фото</span></button><button class="profile-inline-action" type="button" id="openProfileEdit"><span class="profile-action-icon" aria-hidden="true">✎</span><span>Изменить имя</span></button></div><div id="profileEditPanel" class="profile-edit-panel" hidden><div class="field"><label for="nameInput">Новое имя</label><input id="nameInput" maxlength="40" placeholder="Ваше имя"></div><div class="profile-edit-actions" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important"><button class="btn" id="saveProfile" type="button" style="display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:0 10px!important;margin:0!important;flex:none!important;font-size:16px!important;line-height:1.2!important;white-space:nowrap!important">Сохранить</button><button class="profile-cancel-btn" id="cancelProfileEdit" type="button" style="display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:0 10px!important;margin:0!important;flex:none!important;font-size:16px!important;line-height:1.2!important;white-space:nowrap!important">Отмена</button></div></div></div>
+<div class="panel profile-card profile-main-card"><div class="profile"><div class="avatar" id="avatar">🌱</div><div class="profile-identity"><strong id="profileName">Гость</strong><div class="hint">Ваш профиль на этом устройстве</div></div><button class="profile-inline-action profile-name-action" type="button" id="openProfileEdit"><span class="profile-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></span><span class="profile-visually-hidden">Изменить имя</span></button></div><input id="photoInput" type="file" accept="image/*" hidden><div class="profile-inline-actions" aria-label="Действия с профилем"><label class="profile-inline-action" for="photoInput"><span class="profile-action-icon" aria-hidden="true">＋</span><span id="photoActionLabel">Добавить фото</span></label><button class="profile-inline-action profile-remove-action" type="button" id="removePhoto" hidden><span class="profile-action-icon" aria-hidden="true">×</span><span>Удалить фото</span></button></div><div id="profileEditPanel" class="profile-edit-panel" hidden><div class="field"><label for="nameInput">Новое имя</label><input id="nameInput" maxlength="40" placeholder="Ваше имя"></div><div class="profile-edit-actions" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important"><button class="btn" id="saveProfile" type="button" style="display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:0 10px!important;margin:0!important;flex:none!important;font-size:16px!important;line-height:1.2!important;white-space:nowrap!important">Сохранить</button><button class="profile-cancel-btn" id="cancelProfileEdit" type="button" style="display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:0 10px!important;margin:0!important;flex:none!important;font-size:16px!important;line-height:1.2!important;white-space:nowrap!important">Отмена</button></div></div></div>
 <div class="panel profile-card push-settings-card">
  <div class="card-kicker">Забота о себе</div>
  <h2>Напоминания COSMOS</h2>
@@ -5069,6 +5069,139 @@ try{
 }
 @media (max-width:720px) and (prefers-reduced-motion:reduce){
  body > nav.nav[aria-label] > button[data-view]{transition:none!important}
+}
+</style>
+
+
+<style id="cosmos-profile-smoked-glass-v2">
+/* Profile-only native-style settings. Existing event handlers, translations,
+   local storage, hidden states and notification controls remain intact. */
+body #profileView .profile-visually-hidden{
+ position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
+ clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;margin:-1px!important;
+}
+@media(max-width:720px){
+ body #profileView{gap:10px!important}
+ body #profileView .profile-intro{padding:0 3px 2px!important}
+ body #profileView .profile-intro .eyebrow{font-size:9px!important;letter-spacing:1.4px!important}
+ body #profileView .profile-intro h2{font-size:29px!important;line-height:1.12!important;margin:3px 0!important}
+ body #profileView .profile-intro p{font-size:13px!important;line-height:1.35!important}
+ body #profileView > .profile-card{
+  box-sizing:border-box!important;height:auto!important;min-height:0!important;
+  padding:13px!important;border-radius:19px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055)!important;
+  -webkit-backdrop-filter:blur(8px) saturate(1.08)!important;
+  backdrop-filter:blur(8px) saturate(1.08)!important;
+ }
+ body #profileView .profile-main-card .profile{
+  display:flex!important;align-items:center!important;gap:12px!important;margin:0!important;
+ }
+ body #profileView .profile-main-card #avatar{
+  width:60px!important;height:60px!important;min-width:60px!important;
+  max-width:60px!important;min-height:60px!important;max-height:60px!important;
+  flex:0 0 60px!important;border-radius:50%!important;
+  box-shadow:none!important;overflow:hidden!important;
+ }
+ body #profileView .profile-main-card .profile-identity{flex:1 1 auto!important;min-width:0!important}
+ body[data-cosmos-theme] #profileView #profileName,body #profileView #profileName{
+  font-size:21px!important;line-height:1.15!important;overflow-wrap:anywhere!important;
+ }
+ body[data-cosmos-theme] #profileView .profile-card .profile .hint,
+ body #profileView .profile-card .profile .hint{font-size:12px!important;line-height:1.35!important;margin-top:4px!important}
+ body #profileView .profile-main-card #openProfileEdit{
+  flex:0 0 44px!important;width:44px!important;min-width:44px!important;
+  height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;
+  display:grid!important;place-items:center!important;border-radius:50%!important;
+  background:rgba(170,216,218,.09)!important;border:1px solid rgba(205,232,225,.14)!important;
+  box-shadow:none!important;
+ }
+ body #profileView .profile-main-card #openProfileEdit .profile-action-icon{
+  width:24px!important;height:24px!important;flex-basis:24px!important;
+  background:transparent!important;color:#c3e5dc!important;
+ }
+ body #profileView .profile-main-card .profile-inline-actions{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:4px!important;margin:10px 0 0!important;padding:4px 0 0!important;
+  border-top:1px solid rgba(205,232,225,.13)!important;
+ }
+ body #profileView .profile-main-card .profile-inline-actions .profile-inline-action{
+  flex:1 1 auto!important;min-width:0!important;min-height:44px!important;height:auto!important;
+  padding:5px 2px!important;margin:0!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:5px!important;border:0!important;border-radius:10px!important;
+  background:transparent!important;box-shadow:none!important;font-size:12px!important;
+  font-weight:600!important;line-height:1.3!important;text-align:center!important;white-space:normal!important;
+ }
+ body #profileView .profile-main-card .profile-inline-actions .profile-inline-action[hidden]{display:none!important}
+ body #profileView .profile-main-card .profile-inline-actions .profile-action-icon{
+  flex:0 0 18px!important;width:18px!important;height:18px!important;background:none!important;font-size:20px!important;
+ }
+ body #profileView .profile-main-card .profile-inline-actions .profile-remove-action,
+ body #profileView .profile-main-card .profile-inline-actions .profile-remove-action .profile-action-icon{color:#f1bdb7!important}
+ body #profileView .profile-main-card .profile-inline-action:active{background:rgba(180,220,220,.08)!important}
+ body #profileView .profile-main-card .profile-edit-panel:not([hidden]){
+  position:static!important;inset:auto!important;transform:none!important;width:100%!important;
+  max-width:none!important;max-height:none!important;overflow:visible!important;
+  margin:8px 0 0!important;padding:12px!important;border-radius:13px!important;
+ }
+ body #profileView .profile-edit-panel .profile-edit-actions{
+  position:static!important;background:transparent!important;padding-top:0!important;
+ }
+ body #profileView .push-settings-card .card-kicker{font-size:9px!important;margin:0 0 3px!important}
+ body #profileView .push-settings-card h2{font-size:21px!important;line-height:1.2!important;margin:0 0 3px!important}
+ body #profileView .push-settings-card>.sub{font-size:12px!important;line-height:1.35!important;margin:0 0 8px!important}
+ body #profileView .push-settings-card .push-switch-row{
+  min-height:52px!important;padding:7px 0!important;gap:10px!important;
+  border-top:1px solid rgba(205,232,225,.13)!important;
+ }
+ body #profileView .push-settings-card .push-switch-copy{gap:2px!important}
+ body #profileView .push-settings-card .push-switch-copy strong{font-size:14px!important;line-height:1.25!important}
+ body #profileView .push-settings-card .push-switch-copy small{font-size:11px!important;line-height:1.35!important}
+ body #profileView .push-settings-card #pushEnabled{
+  width:48px!important;min-width:48px!important;height:28px!important;min-height:28px!important;
+  flex:0 0 48px!important;margin:0!important;
+ }
+ body #profileView .push-settings-card #pushEnabled::before{
+  width:22px!important;height:22px!important;left:3px!important;top:3px!important;
+ }
+ body #profileView .push-settings-card #pushEnabled:checked::before{transform:translateX(20px)!important}
+ body #profileView .push-settings-card .field{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(100px,128px)!important;
+  align-items:center!important;gap:8px!important;margin:0!important;padding:7px 0!important;
+  border-top:1px solid rgba(205,232,225,.13)!important;
+ }
+ body #profileView .push-settings-card .field label{font-size:13px!important;line-height:1.3!important;margin:0!important}
+ body[data-cosmos-theme] #profileView .push-settings-card #pushReminderTime,
+ body #profileView .push-settings-card #pushReminderTime{
+  width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;
+  padding:0 6px!important;border-radius:12px!important;text-align:center!important;
+  color:#bcefe2!important;font-size:17px!important;line-height:1.2!important;color-scheme:dark;
+ }
+ body #profileView .push-settings-card #pushReminderTime::-webkit-date-and-time-value{text-align:center}
+ body[data-cosmos-theme] #profileView .push-settings-card #pushStatus,
+ body #profileView .push-settings-card #pushStatus{
+  margin:2px 0 8px!important;padding:7px 0!important;border:0!important;
+  border-top:1px solid rgba(205,232,225,.13)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#c5ded8!important;
+  font-size:12px!important;line-height:1.45!important;font-weight:500!important;overflow-wrap:anywhere!important;
+ }
+ body #profileView .push-settings-card .push-action-row{margin:0!important}
+ body #profileView .push-settings-card #pushTestButton{
+  min-height:44px!important;height:auto!important;width:100%!important;margin:0!important;
+  padding:9px 10px!important;border-radius:12px!important;font-size:13px!important;
+  white-space:normal!important;line-height:1.3!important;
+ }
+ body #profileView .push-settings-card .push-privacy-note{font-size:11px!important;line-height:1.4!important;margin:8px 0 0!important}
+ body #profileView .profile-card .month-result{min-height:0!important;margin:8px 0 0!important;padding:10px!important;border-radius:13px!important}
+ body #profileView .profile-card h2{font-size:20px!important;line-height:1.25!important}
+ body #profileView .profile-card .sub{font-size:13px!important;line-height:1.45!important}
+ body #profileView .profile-card .profile-actions:not(.push-action-row){gap:6px!important}
+ body #profileView .profile-card .profile-actions:not(.push-action-row) .btn{min-height:44px!important;padding:7px 10px!important;font-size:13px!important}
+}
+@media(min-width:721px){
+ body #profileView .profile-main-card #openProfileEdit{
+  margin-left:auto!important;display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;
+ }
+ body #profileView .profile-main-card #openProfileEdit .profile-action-icon{background:none!important}
 }
 </style>
 
