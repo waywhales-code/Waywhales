@@ -790,7 +790,7 @@ body:has(#profileView.active) .hero{display:none!important}
   <strong>Как включить напоминания на iPhone</strong>
   <p>Сейчас COSMOS открыт во вкладке браузера. Откройте эту страницу в Safari, нажмите «Поделиться» → «На экран Домой» → «Добавить». Затем запустите COSMOS с новой иконки и включите напоминания ещё раз.</p>
  </div>
- <div class="profile-actions push-action-row"><button class="btn small push-test-action" id="pushTestButton" type="button">Проверить уведомление</button></div>
+ <div class="profile-actions push-action-row"><button class="btn small push-test-action cosmos-cosmic-action" id="pushTestButton" type="button">Проверить уведомление</button></div>
  <p class="hint push-privacy-note">Личные записи остаются на этом устройстве. Для напоминаний используются только настройки уведомлений.</p>
 </div>
 <div class="panel profile-card"><div class="card-kicker">Текущий месяц</div><h2>Мой прогресс за месяц</h2><div class="month-result"><div class="month-result-top"><strong id="overallPercent">0%</strong><span id="overallCounts">0 из 0 приёмов</span></div><div class="progress-track"><span id="overallBar"></span></div><p class="sub">Процент = отмеченные приёмы / все приёмы по графику. Свободный график не завышает результат.</p></div></div><div class="panel profile-card" style="display:none" aria-hidden="true"><div class="card-kicker">Моя статистика</div><h2>Результаты по месяцам</h2><h2>История и анализ</h2><p class="sub">Ваш прогресс отдельно за каждый месяц</p><div class="month-pick"><button class="month-nav" id="statsPrevMonth" type="button" aria-label="Предыдущий месяц">‹</button><div class="month-pick-center"><label for="statsMonth">Выберите месяц</label><input id="statsMonth" type="month"></div><button class="month-nav" id="statsNextMonth" type="button" aria-label="Следующий месяц">›</button></div><button class="month-current" id="statsCurrentMonth" type="button">Вернуться к текущему месяцу</button><div class="month-result"><div class="month-result-top"><strong id="monthPercent">0%</strong><span id="monthCounts">0 из 0 приёмов</span></div><div class="progress-track"><span id="monthBar"></span></div><p id="monthCaption" class="sub">За выбранный месяц</p></div><h3 class="analysis-heading">По месяцам</h3><div id="monthlyHistory" class="monthly-history"></div><h3 class="analysis-heading">Последние 7 дней</h3><div id="weeklyStats" class="stat-grid"></div><p class="hint" style="margin-top:18px">Процент показывает долю отмеченных приёмов от всех запланированных. Он не оценивает медицинскую эффективность добавок.</p></div>
@@ -5256,5 +5256,82 @@ body #profileView .profile-main-card #openProfileEdit .profile-visually-hidden{
  body #profileView .push-settings-card #pushReminderTime::-webkit-datetime-edit-fields-wrapper{padding:0!important}
 }
 </style>
+
+
+<style id="cosmos-cosmic-button-v1">
+/* Cosmic Button-inspired, scoped to the existing notification test action.
+   No canvas, external fonts, perpetual render loops or global listeners. */
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ box-sizing:border-box!important;min-height:44px!important;border-radius:12px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:linear-gradient(145deg,#285b62,#142e44)!important;
+ color:#f1faf8!important;border:1px solid rgba(166,221,215,.30)!important;
+ box-shadow:inset 0 1px 0 rgba(233,255,248,.12)!important;
+ text-shadow:none!important;line-height:1.3!important;
+ -webkit-tap-highlight-color:transparent;
+ transition:transform 140ms ease,border-color 180ms ease,box-shadow 200ms ease!important;
+}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action::before,
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action::after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;opacity:0;
+}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action::before{
+ inset:0;
+ background:
+ radial-gradient(circle at 9% 25%,#c9fff3 0 1px,transparent 1.7px),
+ radial-gradient(circle at 17% 75%,#e1f5ff 0 .8px,transparent 1.5px),
+ radial-gradient(circle at 29% 17%,#d7e0ff 0 .7px,transparent 1.5px),
+ radial-gradient(circle at 40% 78%,#aee8e0 0 .8px,transparent 1.5px),
+ radial-gradient(circle at 56% 22%,#e9f4ff 0 .8px,transparent 1.6px),
+ radial-gradient(circle at 68% 78%,#b8e2fa 0 1px,transparent 1.7px),
+ radial-gradient(circle at 79% 20%,#d0fff1 0 .9px,transparent 1.6px),
+ radial-gradient(circle at 93% 66%,#e1e0ff 0 1px,transparent 1.8px),
+ radial-gradient(ellipse at 24% 90%,rgba(99,209,191,.48),transparent 62%),
+ radial-gradient(ellipse at 82% 0%,rgba(133,111,225,.45),transparent 64%),
+ linear-gradient(110deg,#0b2537,#162741 62%,#251e47);
+}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action::after{
+ width:38%;height:2px;left:0;top:17%;
+ background:linear-gradient(90deg,transparent,rgba(213,251,255,.82),transparent);
+ transform:translateX(-120%) rotate(-7deg);
+}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action.cosmos-cosmic-pulse{
+ border-color:rgba(179,240,226,.65)!important;
+ box-shadow:0 0 12px rgba(101,211,192,.20),inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action.cosmos-cosmic-pulse::before{animation:cosmos-button-stars-v1 760ms ease-out both}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action.cosmos-cosmic-pulse::after{animation:cosmos-button-comet-v1 580ms ease-out both}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:active:not(:disabled){transform:scale(.985)!important}
+body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus-visible{outline:2px solid #b2efe0!important;outline-offset:3px!important}
+@media(hover:hover) and (pointer:fine){
+ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:hover:not(:disabled)::before{opacity:.8}
+}
+@keyframes cosmos-button-stars-v1{0%{opacity:0;transform:scale(.98)}25%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:scale(1.04)}}
+@keyframes cosmos-button-comet-v1{0%{opacity:0;transform:translateX(-120%) rotate(-7deg)}25%{opacity:.85}85%{opacity:.7}100%{opacity:0;transform:translateX(340%) rotate(-7deg)}}
+@media(prefers-reduced-motion:reduce){
+ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action{transition:none!important;transform:none!important}
+ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action::before,
+ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action::after{animation:none!important;opacity:0!important}
+}
+</style>
+<script id="cosmos-cosmic-button-interaction-v1">
+(()=>{
+ const button=document.getElementById('pushTestButton');
+ if(!button||!button.classList.contains('cosmos-cosmic-action'))return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let cleanup=0;
+ function pulse(){
+  if(button.disabled||reduced.matches)return;
+  button.classList.add('cosmos-cosmic-pulse');
+  clearTimeout(cleanup);
+  cleanup=setTimeout(()=>button.classList.remove('cosmos-cosmic-pulse'),800);
+ }
+ button.addEventListener('pointerdown',pulse,{passive:true});
+ button.addEventListener('keydown',event=>{
+  if(!event.repeat&&(event.key==='Enter'||event.key===' '))pulse();
+ });
+})();
+</script>
 
 </body></html>
