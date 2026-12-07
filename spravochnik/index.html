@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05040c">
+<meta name="description" content="WAYWHALES — аура и подсознание. Интерактивная 3D-карта девяти слоёв, истории и практики. Автор — Александр А.">
+<title>Аура и подсознание — WAYWHALES</title><link rel="icon" href="./assets/field-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./reader.css">
+<script defer src="./reader.js"></script><script defer src="./materials.js"></script><script defer src="./stories.js"></script><script defer src="./aura-3d.js"></script><script defer src="./app.js"></script>
+</head><body>
+<a class="skip" href="#main">К содержанию</a>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="field-glyph-0" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="M-10-6q4 1 8-1v6q-3 5-6 2-2-2-2-7zm9 4q4 1 9-2v6q-3 6-7 3-2-2-2-7z"/><path d="m-8-3 1 0m3-1 1 0m-4 3q2 2 4-1m6 2h1m3-1h1m-6 5q2-3 5-2"/></symbol>
+<symbol id="field-glyph-1" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><rect x="-7" y="-6" width="14" height="12" rx="1"/><ellipse cx="-8" cy="0" rx="2.5" ry="7"/><ellipse cx="8" cy="0" rx="2.5" ry="7"/><path d="M-4-3h9M-4 0h9M-4 3h7"/></symbol>
+<symbol id="field-glyph-2" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><circle cx="-4.8" cy="-4" r="2.55"/><circle cx="5.2" cy="0" r="2.15"/><path d="M-10 5q0-6 5-6t5 6m1 3q0-5 4-5t4 5M1-7q4-1 7 2m-6-4q5-1 8 3"/></symbol>
+<symbol id="field-glyph-3" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-4.5" r="2.75"/><path d="M-4.5 4q.2-5 4.5-5t4.5 5M-10-4q2-3 5-4m-3 0 3-.1-.8 2.8M10 4q-2 3-5 4m.8-3-.8 3h3"/></symbol>
+<symbol id="field-glyph-4" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-37)"><rect x="-10" y="-4.7" width="20" height="9.4" rx="4"/><path d="M-4-4.7v9.4m8-9.4v9.4M-2-1h.1m3 2h.1"/></g></symbol>
+<symbol id="field-glyph-5" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 0q10-11 20 0-10 11-20 0Z"/><circle r="2.8"/></symbol>
+<symbol id="field-glyph-6" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="M0-9c-1.6 4.5-6 7.5-6 12a6 6 0 0 0 12 0C6-1.5 1.6-5 0-9Z"/><path d="M-3.5 3q0 2.5 2 3"/></symbol>
+<symbol id="field-glyph-7" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="m0-9 2.4 6.4 6.8-.2-5.3 4.2L6 8.7l-6-4-6 4 2.1-7.3-5.3-4.2 6.8.2z"/></symbol>
+<symbol id="field-glyph-8" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-34)"><rect x="-10" y="-3.6" width="12" height="7.2" rx="3.6"/><rect x="-2" y="-3.6" width="12" height="7.2" rx="3.6"/></g></symbol>
+<symbol id="field-glyph-9" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="m0-7 7 12H-7ZM-7 5l7-1 7 1M0-6V4"/><g fill="currentColor"><circle cy="-7" r="2"/><circle cx="-7" cy="5" r="2"/><circle cx="7" cy="5" r="2"/></g></symbol>
+<symbol id="field-glyph-10" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="M-8 5q-5-3-1-6 1-3 4-.8 0-6 5-6t5 6q3-3 5 .3 2.4 3-2.7 5L3 5l-3 4-1-4Z" fill="currentColor" opacity=".8"/><path d="M-2.5-2h1m3 0h1" stroke="#262434"/></symbol>
+<symbol id="field-glyph-11" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="M-8 1q7-10 16-6Q6 6-2 6t-6-5Z"/><path d="m-8 6 12-9"/></symbol>
+<symbol id="field-glyph-12" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="M-6 7q.5-5 5-5m1-4a3.1 3.1 0 1 0-5.5-2.1M1-7q5 1 6 5-.9 2.5-3.4 3.5Q7 3.5 7.5 7"/></symbol>
+<symbol id="field-glyph-13" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><circle r="8"/><path d="m3.7-5.3-1.5 6.6-5.5 4.2 1.5-6.7Z"/><path d="m-1.8-1.2 4 2.5"/></symbol>
+<symbol id="field-glyph-14" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.27" stroke-linejoin="round" stroke-linecap="round"><path d="m0-10 1.7 6.4L6-7 4.6-2l5.5 1.5L4 1.8l3.2 5-5.3-2.5L0 10l-1.8-6-5.4 3 2.7-5.2L-10 0l6.4-1.8-3.6-5.6 5.3 3.5Z" fill="currentColor" opacity=".78"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="15" height="18" rx="2"/><path d="M8 3v18m3-12h5m-5 4h5"/></g></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</defs></svg>
+<header class="wrap site-head"><a class="wordmark" href="#home" aria-label="WAYWHALES, главная"><span>WAYWHALES</span><small>Аура и подсознание</small></a>
+<nav class="primary" id="navigation" aria-label="Разделы сайта"><a href="#home">Об ауре</a><a href="#field">Что есть в поле</a><a href="#cases">Кейсы</a><a href="#articles">Статьи</a><a href="#techniques">Техники</a><a href="#zones">Зоны расширения</a></nav>
+<div class="tools"><a class="notebook-link" href="#notebook">Блокнот</a><button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню">☰</button></div></header>
+<main id="main">
+<div id="home-view">
+<section class="intro wrap"><h1>Аура и подсознание</h1>
+<p>В центре этой карты — человек. Девять слоёв ауры раскрывают темы тела, памяти и отношений. У каждого знака есть своя история.</p>
+<small>Поверните модель пальцем или мышью. Выберите знак, чтобы открыть его историю.</small></section>
+<div class="wrap field-layout" id="map">
+<section class="map-column" aria-label="Интерактивная карта девяти слоёв ауры">
+<div class="map-stage" id="stage"><canvas id="aura-volume" tabindex="0" aria-label="Трёхмерная карта ауры. Для вращения используйте клавиши со стрелками. Список слоёв расположен под моделью."></canvas><div class="map-move" id="field-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 850" preserveAspectRatio="xMidYMid meet" class="field-figure" role="group" aria-label="Интерактивная модель девяти слоёв вокруг фигуры человека">
+<defs>
+<filter id="field-soft-1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="field-soft-2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="field-soft-4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="field-soft-8" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="field-soft-14" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+<linearGradient id="field-ivory" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#b2aaa0"/><stop offset=".25" stop-color="#c1bba8"/><stop offset=".55" stop-color="#a8a193"/><stop offset=".8" stop-color="#bfb7a5"/><stop offset="1" stop-color="#aaa497"/></linearGradient>
+<linearGradient id="field-body-tone" x2="1" y2=".08" gradientUnits="objectBoundingBox"><stop stop-color="#28273b"/><stop offset=".52" stop-color="#39384d"/><stop offset="1" stop-color="#26273b"/></linearGradient>
+<linearGradient id="field-axis" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8d1b3" stop-opacity="0"/><stop offset=".17" stop-color="#d8d1b3" stop-opacity=".35"/><stop offset=".50" stop-color="#e4d7b4" stop-opacity=".65"/><stop offset=".85" stop-color="#d2c4ac" stop-opacity=".35"/><stop offset="1" stop-color="#d2c4ac" stop-opacity="0"/></linearGradient>
+<radialGradient id="field-inner-haze"><stop stop-color="#39354e" stop-opacity=".34"/><stop offset=".7" stop-color="#242237" stop-opacity=".13"/><stop offset="1" stop-color="#171825" stop-opacity="0"/></radialGradient>
+<path id="field-body-path" d="M320 260
+ C312 260 307 265 306 273 Q304 278 306 282 Q303 282 305 288 Q305.8 292 308.8 293
+ Q310 299 314.4 302.6 L314.2 308.3 Q310.5 313 305 315
+ L295 319 Q286 323 284 331 Q281.8 339 282.7 350
+ L280.7 373 Q278.4 383 279.4 389 L276 415 Q274.8 424 275.1 431
+ L274.7 439 Q274.4 444 276.2 448 L278.4 453 Q280 455 280.5 451 L279.2 445
+ L281.2 449 Q282.7 451.5 283.4 449 L282 443 Q285 446 285.7 443.8
+ L282.7 434.8 Q284.5 426.8 282.9 422.4 L288.6 396.5 Q290.2 389.5 289.5 384.2
+ Q294 372.8 294.8 365 Q297 370 295.6 380 Q292.2 399 291.8 410
+ C290.2 425 294.6 443 296.3 452 L301.5 479.8 Q303 493 302.8 500
+ Q298.6 516 301.4 531.9 L304.8 559.8 Q305.9 569.8 304.6 572.4
+ L298.3 578.6 Q294.7 580.4 294.7 584.4 Q298.3 588.3 307.9 585.2
+ L315.4 583 Q316.7 578.5 314.9 572.1 Q315.2 559.2 316.9 546.8
+ Q319.6 532.1 317.9 518.7 L317 501 Q318.1 493.9 317.1 486.6
+ L319.9 447.5 Q320.1 443.6 320.8 447.5 L323.5 487.5 Q322.6 496 324.6 503
+ L323.8 520.7 Q322 534 324.6 546 L327.2 570.9 Q325.8 575.2 326.7 582.8
+ L334.2 585.2 Q343 587.8 347 584.6 Q347.3 581.5 342.8 578.7
+ L336.7 572 Q334.8 569 336.1 558.6 L339.5 532.8 Q341.6 518 338.3 502
+ Q337.5 494 339.4 480 L344.4 453 Q349 433 349.2 418 Q348.5 401 345.3 381
+ Q343.7 371 345.4 364.7 Q347 375 350 383.3 Q349.4 390 351.1 397.5
+ L357 424 Q355.4 430 357.5 435 L354.8 443.3 Q355.3 446.1 358.4 443.6
+ L357 449.4 Q357.8 451.6 359.2 449.1 L361.4 445 L360 452.2
+ Q360.6 455 362.2 452 L365 445.5 Q366 442 365.5 437 L365.1 431
+ Q365.5 423 363.4 414 L360.3 390 Q361.4 381 359 373 L357.9 350
+ Q358.4 337 355.8 330 Q353.3 322.1 344.3 318.8 L335 314.7
+ Q329.7 312.4 326 307.8 L325.6 303 Q330.4 299.8 331.6 293.4
+ Q334.4 292 335.1 288 Q336.4 283 333.9 282 Q335.5 273 332.9 267.6
+ Q328.9 260.5 320 260 Z"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</defs>
+<ellipse cx="320" cy="425" rx="284" ry="385" fill="url(#field-inner-haze)" pointer-events="none"/>
+<g class="field-band" data-band="8"><title>Слой Высшего Я</title>
+<ellipse cx="320" cy="425" rx="266" ry="366" fill="none" stroke="transparent" stroke-width="27" opacity="1" pointer-events="stroke"/>
+<ellipse cx="320" cy="425" rx="266" ry="366" fill="none" stroke="url(#field-ivory)" stroke-width="35" opacity="0.19" filter="url(#field-soft-8)" pointer-events="none"/>
+<ellipse cx="320" cy="425" rx="266" ry="366" fill="none" stroke="url(#field-ivory)" stroke-width="16" opacity="0.86" filter="url(#field-soft-1)"/>
+<ellipse cx="320" cy="425" rx="266" ry="366" fill="none" stroke="url(#field-ivory)" stroke-width="22" opacity="0.2" filter="url(#field-soft-4)"/>
+</g>
+<g class="field-band" data-band="7"><title>Слой выживания</title>
+<ellipse cx="320" cy="425" rx="235" ry="326" fill="none" stroke="transparent" stroke-width="27" opacity="1" pointer-events="stroke"/>
+<ellipse cx="320" cy="425" rx="235" ry="326" fill="none" stroke="#957744" stroke-width="18" opacity="0.17" filter="url(#field-soft-8)" pointer-events="none"/>
+<ellipse cx="320" cy="425" rx="235" ry="326" fill="none" stroke="#957744" stroke-width="14" opacity="0.55" filter="url(#field-soft-4)"/>
+</g>
+<g class="field-band" data-band="6"><title>Кармический слой</title>
+<ellipse cx="320" cy="425" rx="196" ry="282" fill="none" stroke="transparent" stroke-width="27" opacity="1" pointer-events="stroke"/>
+<ellipse cx="320" cy="425" rx="196" ry="282" fill="none" stroke="#45577a" stroke-width="12" opacity="0.17" filter="url(#field-soft-8)" pointer-events="none"/>
+<ellipse cx="320" cy="425" rx="196" ry="282" fill="none" stroke="#45577a" stroke-width="14" opacity="0.61" filter="url(#field-soft-1)" stroke-dasharray="4.2 5.6"/>
+<ellipse cx="320" cy="425" rx="196" ry="282" fill="none" stroke="#45577a" stroke-width="13" opacity="0.2" stroke-dasharray="4.2 5.6"/>
+</g>
+<g class="field-band" data-band="5"><title>Психосоматический слой</title>
+<ellipse cx="320" cy="425" rx="160" ry="249" fill="none" stroke="transparent" stroke-width="27" opacity="1" pointer-events="stroke"/>
+<ellipse cx="320" cy="425" rx="160" ry="249" fill="none" stroke="#a96243" stroke-width="18" opacity="0.17" filter="url(#field-soft-8)" pointer-events="none"/>
+<ellipse cx="320" cy="425" rx="160" ry="249" fill="none" stroke="#a96243" stroke-width="14" opacity="0.57" filter="url(#field-soft-4)"/>
+</g>
+<g class="field-band" data-band="4"><title>Слой травм</title>
+<ellipse cx="320" cy="425" rx="126" ry="210" fill="none" stroke="transparent" stroke-width="27" opacity="1" pointer-events="stroke"/>
+<ellipse cx="320" cy="425" rx="126" ry="210" fill="none" stroke="#bb9844" stroke-width="12" opacity="0.17" filter="url(#field-soft-8)" pointer-events="none"/>
+<ellipse cx="320" cy="425" rx="126" ry="210" fill="none" stroke="#bb9844" stroke-width="15" opacity="0.66" filter="url(#field-soft-1)" stroke-dasharray="4.8 3.7"/>
+<ellipse cx="320" cy="425" rx="126" ry="210" fill="none" stroke="#bb9844" stroke-width="14" opacity="0.2" stroke-dasharray="4.8 3.7"/>
+</g>
+<g class="field-band" data-band="3"><title>Сортировочный слой · внешний</title>
+<ellipse cx="320" cy="425" rx="91" ry="172" fill="none" stroke="transparent" stroke-width="27" opacity="1" pointer-events="stroke"/>
+<ellipse cx="320" cy="425" rx="91" ry="172" fill="none" stroke="#a85973" stroke-width="12" opacity="0.17" filter="url(#field-soft-8)" pointer-events="none"/>
+<ellipse cx="320" cy="425" rx="91" ry="172" fill="none" stroke="#a85973" stroke-width="16" opacity="0.65" filter="url(#field-soft-1)" stroke-dasharray="3 1.1"/>
+<ellipse cx="320" cy="425" rx="91" ry="172" fill="none" stroke="#a85973" stroke-width="15" opacity="0.2" stroke-dasharray="3 1.1"/>
+</g>
+<g data-band="2" class="field-band"><title>Сортировочный слой · внутренний</title><use href="#field-body-path" fill="none" stroke="transparent" stroke-width="51" pointer-events="stroke"/><use href="#field-body-path" fill="#777c94" stroke="#777c94" stroke-width="42" stroke-linejoin="round" opacity="0.34" filter="url(#field-soft-4)"/></g>
+<g data-band="1" class="field-band"><title>Флюид</title><use href="#field-body-path" fill="none" stroke="transparent" stroke-width="35" pointer-events="stroke"/><use href="#field-body-path" fill="#737d91" stroke="#737d91" stroke-width="26" stroke-linejoin="round" opacity="0.39" filter="url(#field-soft-2)"/></g>
+<g data-band="0" class="field-band"><title>Тело</title><use href="#field-body-path" fill="url(#field-body-tone)" stroke="#4f5068" stroke-opacity=".53" stroke-width="1.1"/></g>
+<g pointer-events="none"><rect x="316.7" y="58" width="6.6" height="739" fill="url(#field-axis)" filter="url(#field-soft-4)"/><rect x="318.9" y="58" width="2.2" height="739" fill="url(#field-axis)" opacity=".51"/></g>
+<g class="field-marker" data-topic="3" transform="translate(320 61)" color="#a8c9b8"><title>Перенос</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-3" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="7" transform="translate(239 111)" color="#bd99ce"><title>Проклятие</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-7" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="5" transform="translate(345 126)" color="#c78baa"><title>Сглаз</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-5" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="1" transform="translate(397 114)" color="#dcc17c"><title>Программы</title><circle r="15" fill="transparent"/><use href="#field-glyph-1" x="-16" y="-16" width="32" height="32"/></g>
+<g class="field-marker" data-topic="0" transform="translate(194 195)" color="#e6a2ba"><title>Эмоции</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-0" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="2" transform="translate(357 191)" color="#c9a1d3"><title>Резонансы</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-2" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="8" transform="translate(321 206)" color="#a7cbb7"><title>Привязки и подключки</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-8" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="14" transform="translate(461 216)" color="#e98871"><title>Точка напряжения</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-14" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="11" transform="translate(88 232)" color="#acc198"><title>Подселение</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-11" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="3" transform="translate(554 230)" color="#a8c9b8"><title>Перенос</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-3" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="9" transform="translate(141 288)" color="#c4cedc"><title>Эгрегоры</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-9" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="4" transform="translate(95 333)" color="#d89679"><title>Травмы тела</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-4" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="2" transform="translate(173 354)" color="#c9a1d3"><title>Резонансы</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-2" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="2" transform="translate(514 368)" color="#c9a1d3"><title>Резонансы</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-2" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="12" transform="translate(339 373)" color="#b3acbe"><title>Одержимость</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-12" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="10" transform="translate(249 433)" color="#d2dbed"><title>Сущности</title><circle r="15" fill="transparent"/><use href="#field-glyph-10" x="-16" y="-16" width="32" height="32"/></g>
+<g class="field-marker" data-topic="8" transform="translate(473 433)" color="#a7cbb7"><title>Привязки и подключки</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-8" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="5" transform="translate(507 476)" color="#c78baa"><title>Сглаз</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-5" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="2" transform="translate(181 530)" color="#c9a1d3"><title>Резонансы</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-2" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="4" transform="translate(469 519)" color="#d89679"><title>Травмы тела</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-4" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="4" transform="translate(204 597)" color="#d89679"><title>Травмы тела</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-4" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="11" transform="translate(298 559)" color="#acc198"><title>Подселение</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-11" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="3" transform="translate(91 602)" color="#a8c9b8"><title>Перенос</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-3" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="8" transform="translate(555 605)" color="#a7cbb7"><title>Привязки и подключки</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-8" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="0" transform="translate(200 663)" color="#e6a2ba"><title>Эмоции</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-0" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="13" transform="translate(335 639)" color="#cabcda"><title>Колдовство</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-13" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="9" transform="translate(233 699)" color="#c4cedc"><title>Эгрегоры</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-9" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="5" transform="translate(272 714)" color="#c78baa"><title>Сглаз</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-5" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="8" transform="translate(478 644)" color="#a7cbb7"><title>Привязки и подключки</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-8" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="12" transform="translate(407 698)" color="#b3acbe"><title>Одержимость</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-12" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="3" transform="translate(320 788)" color="#a8c9b8"><title>Перенос</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-3" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="5" transform="translate(147 574)" color="#c78baa"><title>Сглаз</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-5" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+<g class="field-marker" data-topic="6" transform="translate(432 661)" color="#c389a2"><title>Порча</title><circle r="15.1" fill="#121323" fill-opacity=".72" stroke="#080912" stroke-width="4"/><circle r="14.95" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-width="1.8" stroke-opacity=".88"/><circle r="12.2" fill="none" stroke="currentColor" stroke-opacity=".21" stroke-width=".58"/><use href="#field-glyph-6" x="-9.8" y="-9.8" width="19.6" height="19.6" opacity=".91"/></g>
+</svg>
+</div>
+<div class="map-tools" aria-label="Управление картой"><button class="turn-tool" data-map="turn" aria-label="Повернуть 3D-модель">Повернуть</button><button data-map="in" aria-label="Увеличить карту">+</button><button data-map="out" aria-label="Уменьшить карту">−</button><button data-map="reset" aria-label="Вернуть исходный вид">⟲</button></div>
+<div class="map-tip" id="map-tip" hidden></div>
+<div class="map-info" id="map-info" hidden><button class="small-close" aria-label="Снять выделение">×</button><div class="eyebrow" id="selection-label"></div><h3 id="selection-name"></h3><p id="selection-text"></p><a id="selection-link" class="detail-link" href="#zones">Подробнее</a></div>
+</div>
+<details class="layers-menu"><summary>Выбрать слой по названию</summary><div id="layer-options"></div></details>
+</section>
+<section class="stories-panel" aria-labelledby="what-title"><div class="section-top"><h2 id="what-title">Что есть в нашем поле</h2><a class="quiet-link" href="#field">Все темы</a></div><p class="section-caption">Образы личного опыта, отношений и семейных историй</p><div id="story-list" class="story-list" tabindex="0" aria-label="Темы карты"></div></section>
+</div>
+<div class="wrap home-lower"><section class="lined"><h2>Особенности</h2><div class="feature-list"><div><b aria-hidden="true">◎</b><p>Карта читается от центра к краю. У каждого из девяти слоёв есть своё название и пояснение.</p></div><div><b aria-hidden="true">◇</b><p>Знаки внутри поля связывают слой с темой. Выберите знак, чтобы увидеть его значение и вопрос для наблюдения.</p></div><div><b aria-hidden="true">✧</b><p>Все объяснения и задания даны письменно. Изучайте карту без звука, в любом порядке и темпе.</p></div></div></section>
+<section class="lined"><h2>Как работать с картой?</h2><p class="lead-small">Начните с центральной фигуры, затем выберите оболочку и прочитайте её название. Откройте один из знаков рядом и сравните его значение со своим опытом.</p><div class="text-columns"><div><h3>От слоя к истории</h3><p>Поверните фигуру и рассмотрите оболочки с разных сторон. Выберите слой на модели или откройте его по названию.</p></div><div><h3>От истории к наблюдению</h3><p>У темы есть вопрос для размышления. В разделе «Техники» можно выбрать задание и сохранить ответ в блокноте.</p></div></div></section>
+<section class="lined"><div class="section-top"><h2>Статьи</h2><a class="quiet-link" href="#articles">Все статьи</a></div><div id="home-articles" class="article-grid"></div></section>
+<section class="signature-block" id="author" aria-labelledby="author-name"><span>Автор проекта</span><h2 id="author-name">Александр&nbsp;А.</h2><i>Waywhales</i></section></div></div>
+<div id="page-view" class="wrap" hidden></div></main>
+<footer class="wrap footer"><a class="footer-brand" href="#home">WAYWHALES</a><nav aria-label="Внизу страницы"><a href="#atlas">Карта ауры</a><a href="#field">Все темы</a><a href="#author">Автор</a></nav></footer>
+<dialog id="reader" aria-labelledby="dialog-title"><div class="dialog-shell"><button class="dialog-close" aria-label="Закрыть">×</button><div id="dialog-content"></div></div></dialog>
+</body></html>
