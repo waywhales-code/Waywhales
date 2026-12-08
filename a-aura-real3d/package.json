@@ -1,1 +1,1 @@
-{"name":"a-aura-real3d","private":true,"type":"module","scripts":{"build":"node build-models.mjs && vite build"},"dependencies":{"three":"0.170.0","ara3d":"0.20.0","vite":"6.1.0","sharp":"0.33.5"}}
+{"name":"a-aura-real3d","private":true,"type":"module","scripts":{"build":"node build-models.mjs && vite build"},"dependencies":{"three":"0.170.0","ara3d":"0.20.0","vite":"6.1.0","sharp":"0.33.5","@gltf-transform/core":"4.1.1","@gltf-transform/functions":"4.1.1","@gltf-transform/extensions":"4.1.1","meshoptimizer":"0.22.0"}}
