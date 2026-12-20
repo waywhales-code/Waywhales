@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020307"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
+<meta name="theme-color" content="#193954"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
 <meta name="cosmos-push-endpoint" content="https://cosmos-push.waywhales.workers.dev">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png">
 <title>COSMOS ✦</title><meta name="apple-mobile-web-app-title" content="COSMOS">
@@ -5661,23 +5661,25 @@ body #calendarView.active #dayHistory .supp{background:#092a3b45!important;borde
 }
 </style>
 <style id="cosmos-open-layout">
-/* Lumen Sidebar · Buddilov Drops — stage, scaled to the viewport. */
-html:root{
- --lumen-stage:radial-gradient(ellipse 125% 71% at 50% 104%,rgba(128,104,255,.78),rgba(78,80,240,.36) 34%,rgba(36,40,140,.10) 60%,transparent 76%),
- radial-gradient(ellipse 76.4% 66.7% at 50% -14%,rgba(52,78,230,.22),transparent 70%),#020307;
- background:var(--lumen-stage)!important;
-}
+html:root{background:#193954!important}
 html:root body{background:transparent!important}
 html:root body > #cosmosScene[data-background-mode="fluted"]{
- background:var(--lumen-stage)!important;position:fixed!important;inset:0!important;
- width:auto!important;height:auto!important;min-height:100%!important;
+ background:
+ radial-gradient(ellipse 85% 72% at 0% 12%,#1e666b,transparent 100%),
+ radial-gradient(ellipse 74% 44% at 100% 55%,#544f8a,transparent 100%),
+ radial-gradient(ellipse 85% 63% at 80% 6%,#28527c,transparent 100%),#193954!important;
  transition:none!important;
 }
 html:root body > #cosmosScene[data-background-mode="fluted"]::before,
-html:root body > #cosmosScene[data-background-mode="fluted"]::after,
-html:root body > #cosmosScene[data-background-mode="fluted"] .cosmos-fluted-light{
+html:root body > #cosmosScene[data-background-mode="fluted"]::after{
  content:none!important;display:none!important;animation:none!important;
 }
+html:root #cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light{
+ -webkit-mask-image:linear-gradient(#000 64%,transparent 100%);
+ mask-image:linear-gradient(#000 64%,transparent 100%);
+}
+html:root #cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light::after{opacity:.79}
+html:root #cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light::before{filter:opacity(.52)}
 html:root body > main.shell{background:none!important;box-shadow:none!important;border:0!important}
 html:root body main.shell :is(#homeView,#calendarView,#profileView).view :is(.panel,.profile-card,.month-result,.month-row,.supp,.empty,.stat,.plan-day-switch,.push-install-help,.profile-intro,.selected-day-result,.selected-day-toolbar,.history-day-head,#pushStatus,#todayList,#dayHistory,.profile-inline-actions,.push-switch-row,.push-settings-card .field),
 html:root body main.shell > .hero,
@@ -5715,20 +5717,6 @@ html:root body > nav.nav[aria-label] > button[data-view].active svg{stroke:#99f2
 @media(max-width:720px){
  html:root body > main.shell{top:env(safe-area-inset-top,0px)!important;padding-top:8px!important}
  html:root body main.shell #profileView.view.active > .panel.profile-card{padding:12px 5px!important}
-}
-/* On iOS, the installed window can end above the physical screen.
-   Match the canvas and the native edge without resizing the scroll area. */
-@supports (-webkit-touch-callout:none){
- @media (display-mode:standalone),(display-mode:fullscreen){
-  html:root,html:root body{
-   background:#020307!important;
-  }
-  html:root body > #cosmosScene[data-background-mode="fluted"]{
-   background:linear-gradient(to bottom,transparent 76%,rgba(2,3,7,.12) 82%,rgba(2,3,7,.58) 92%,rgba(2,3,7,.96) 98%,#020307 100%),
-    radial-gradient(ellipse 125% 54% at 50% 91%,rgba(128,104,255,.52),rgba(78,80,240,.29) 34%,rgba(36,40,140,.10) 60%,transparent 76%),
-    radial-gradient(ellipse 76.4% 66.7% at 50% -14%,rgba(52,78,230,.22),transparent 70%),#020307!important;
-  }
- }
 }
 </style>
 <!-- Lumen Sidebar · Buddilov Drops · adapted for COSMOS -->
@@ -5919,10 +5907,11 @@ html.lumen body > header.top #cosmosLanguageToggle,
 html.lumen #homeView #openReminderSettings,
 html.lumen #profileView .profile-main-card .profile-inline-actions .profile-inline-action:not([hidden]),
 html.lumen #profileView .profile-main-card #openProfileEdit{
- background:linear-gradient(155deg,#25344a,#172237)!important;
+ background:linear-gradient(160deg,#ffffff33,#e1faff0d 44%,#09345533 52%,#a6eaff19),#09243e61!important;
  color:#f3f8ff!important;-webkit-text-fill-color:currentColor!important;
- border:1px solid #52677f!important;border-radius:13px!important;
- box-shadow:inset 0 1px 0 #ffffff12!important;
+ border:1px solid #d3faff77!important;border-radius:13px!important;
+ box-shadow:inset 0 1px 0 #ffffff45!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
  min-height:44px!important;text-decoration:none!important;
  font:600 14px/1.2 system-ui,sans-serif!important;letter-spacing:normal!important;
  touch-action:manipulation;
@@ -5956,8 +5945,8 @@ html.lumen #calendarView .period-controls{gap:6px!important;padding-bottom:10px;
 html.lumen #calendarView .period-controls button{padding:5px 12px!important;font-size:13px!important}
 html.lumen #calendarView .calendar-head button:is(#prevMonth,#nextMonth){font-size:26px!important;min-width:44px!important}
 html.lumen body > header.top #cosmosLanguageToggle{padding:0 8px!important;gap:5px!important;border-radius:16px!important;font-size:13px!important}
-html.lumen #profileView .profile-main-card .profile-inline-actions #removePhoto{color:#ffbcb9!important;border-color:#95606c!important}
-html.lumen #homeView .stat-grid .stat span,html.lumen #homeView .empty,html.lumen #homeView #todaySub{color:#cbd6e5!important}
+html.lumen #profileView .profile-main-card .profile-inline-actions #removePhoto{color:#ffdad5!important;border-color:#95606c!important}
+html.lumen #homeView .stat-grid .stat span,html.lumen #homeView .empty,html.lumen #homeView #todaySub{color:#eef6ff!important}
 html.lumen :is(main.shell,header.top) button:focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
 html.lumen :is(main.shell,header.top) button:active:not(:disabled){filter:brightness(.83)}
 @media(max-width:399px){
