@@ -4,6 +4,7 @@
   "lang": "ru",
   "start_url": "/Waywhales/",
   "scope": "/Waywhales/",
+  "display_override": ["fullscreen", "standalone"],
   "display": "standalone",
   "background_color": "#020307",
   "theme_color": "#020307",
