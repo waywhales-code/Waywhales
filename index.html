@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102e41"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
+<meta name="theme-color" content="#0b2230"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
 <meta name="cosmos-push-endpoint" content="https://cosmos-push.waywhales.workers.dev">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png">
 <title>COSMOS ✦</title><meta name="apple-mobile-web-app-title" content="COSMOS">
@@ -5654,6 +5654,66 @@ body #calendarView.active #dayHistory .supp{background:#092a3b45!important;borde
  }
  html body > nav.nav[aria-label] > button[data-view].active{background:none!important;color:#a6f2de!important}
  html body > nav.nav[aria-label] > button[data-view]{color:#e2eef3!important}
+}
+</style>
+<style id="cosmos-open-layout">
+/* One continuous canvas including the safe areas. Match the installed PWA colour. */
+html:root,html:root body{background:#0b2230!important}
+html:root body > #cosmosScene[data-background-mode="fluted"]{
+ background:#0b2230!important;position:fixed!important;inset:0!important;
+ width:auto!important;height:auto!important;min-height:100%!important;
+}
+html:root body > #cosmosScene[data-background-mode="fluted"]::before,
+html:root body > #cosmosScene[data-background-mode="fluted"]::after,
+html:root body > #cosmosScene[data-background-mode="fluted"] .cosmos-fluted-light::after{
+ content:none!important;display:none!important;
+}
+html:root body #cosmosScene[data-background-mode="fluted"] .cosmos-fluted-light{
+ background:none!important;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%);
+ mask-image:linear-gradient(180deg,#000 0%,transparent 100%);
+}
+html:root body #cosmosScene[data-background-mode="fluted"] .cosmos-fluted-light::before{
+ background:radial-gradient(ellipse 52% 76% at 15% 15%,#226062,transparent),
+ radial-gradient(ellipse 54% 76% at 90% 30%,#333b65,transparent)!important;
+}
+html:root body > main.shell{background:none!important;box-shadow:none!important;border:0!important}
+html:root body main.shell :is(#homeView,#calendarView,#profileView).view :is(.panel,.profile-card,.month-result,.month-row,.supp,.empty,.stat,.plan-day-switch,.push-install-help,.profile-intro,.selected-day-result,.selected-day-toolbar,.history-day-head,#pushStatus,#todayList,#dayHistory,.profile-inline-actions,.push-switch-row,.push-settings-card .field),
+html:root body main.shell > .hero,
+html:root body main.shell > .hero .daily-quote,
+html:root body > nav.nav[aria-label],
+html:root body > nav.nav[aria-label] > button[data-view]:is(.active,:not(.active)){
+ background:none!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html:root body main.shell :is(.panel,.hero,.daily-quote,.month-result,.stat,.supp)::before,
+html:root body main.shell :is(.panel,.hero,.daily-quote,.month-result,.stat,.supp)::after,
+html:root body > nav.nav[aria-label]::before,html:root body > nav.nav[aria-label]::after{
+ content:none!important;display:none!important;
+}
+html:root body main.shell #profileView.view.active{gap:0!important}
+html:root body main.shell #profileView.view.active > .panel.profile-card{
+ padding:14px 5px!important;margin:0!important;min-height:0!important;
+}
+html:root body main.shell #profileView.view.active .profile-card .month-result{
+ padding:0!important;margin:8px 0 0!important;
+}
+html:root body main.shell #profileView .profile-card .card-kicker{display:none!important}
+html:root body main.shell #profileView .profile-card .push-privacy-note,
+html:root body main.shell #profileView .profile-card .sub{color:#c3d6df!important}
+html:root body main.shell #homeView.view .panel,html:root body main.shell > .hero{
+ padding:12px 5px!important;
+}
+html:root body main.shell > .hero .daily-quote{padding:10px 0 0!important}
+html:root body main.shell :is(#calendarView,#homeView).view :is(#dayHistory,#todayList) .supp{
+ padding:9px 0!important;
+}
+html:root body main.shell > .waywhales-signature{display:none!important}
+html:root body > nav.nav[aria-label] > button[data-view].active{color:#99f2db!important}
+html:root body > nav.nav[aria-label] > button[data-view].active svg{stroke:#99f2db!important}
+@media(max-width:720px){
+ html:root body > main.shell{top:env(safe-area-inset-top,0px)!important;padding-top:8px!important}
+ html:root body main.shell #profileView.view.active > .panel.profile-card{padding:12px 5px!important}
 }
 </style>
 </body></html>
