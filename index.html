@@ -5019,15 +5019,15 @@ try{
 /* Compact mobile dock: only the control row has glass; the iOS home-indicator
    safe area belongs to the existing scene, not to a second colored plate. */
 @media (max-width:720px){
- :root{--cosmos-dock-height:56px;--cosmos-dock-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+ :root{--cosmos-dock-height:48px;--cosmos-dock-bottom:max(4px,env(safe-area-inset-bottom,0px))}
  body > nav.nav[aria-label]{
   position:fixed!important;inset:auto 8px var(--cosmos-dock-bottom) 8px!important;
   width:auto!important;max-width:none!important;min-width:0!important;
   height:var(--cosmos-dock-height)!important;min-height:var(--cosmos-dock-height)!important;max-height:var(--cosmos-dock-height)!important;
   box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
   margin:0!important;padding:0 4px!important;gap:0!important;
-  border:1px solid rgba(223,241,243,.15)!important;border-radius:19px!important;
-  background:linear-gradient(160deg,rgba(40,55,68,.67),rgba(12,25,38,.78))!important;
+  border:1px solid rgba(223,241,243,.15)!important;border-radius:15px!important;
+  background:linear-gradient(160deg,rgba(67,107,124,.54),rgba(15,35,49,.78))!important;
   -webkit-backdrop-filter:blur(10px) saturate(1.1)!important;backdrop-filter:blur(10px) saturate(1.1)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
   overflow:hidden!important;isolation:isolate!important;z-index:9999!important;
@@ -5037,31 +5037,31 @@ try{
  body > nav.nav[aria-label] > button[data-view].active{
   box-sizing:border-box!important;position:relative!important;
   flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;
-  height:54px!important;min-height:54px!important;max-height:54px!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
   padding:0 2px!important;margin:0!important;gap:0!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
   box-shadow:none!important;transform:none!important;
-  color:#cedbe0!important;font:500 12px/14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  color:#cedbe0!important;font:500 11px/12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
   text-align:center!important;white-space:nowrap!important;touch-action:manipulation!important;
   -webkit-tap-highlight-color:transparent;transition:color 140ms ease!important;
  }
- body > nav.nav[aria-label] > button[data-view].active{color:#e9fff8!important;font-weight:650!important}
+ body > nav.nav[aria-label] > button[data-view].active{color:#e9fff8!important;font-weight:650!important;background:rgba(150,221,214,.10)!important;border-radius:12px!important}
  body > nav.nav[aria-label] > button[data-view]::before,
  body > nav.nav[aria-label] > button[data-view]::after{display:none!important;content:none!important}
  body > nav.nav[aria-label] > button[data-view] > .nav-icon{
   display:grid!important;place-items:center!important;position:static!important;
-  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  width:32px!important;height:32px!important;flex:0 0 32px!important;
   margin:0!important;padding:0!important;transform:none!important;background:none!important;box-shadow:none!important;
  }
  body > nav.nav[aria-label] > button[data-view] > .nav-icon svg{
-  display:block!important;width:34px!important;height:34px!important;
+  display:block!important;width:32px!important;height:32px!important;
   fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;
   stroke-linecap:round!important;stroke-linejoin:round!important;transform:none!important;
  }
  body > nav.nav[aria-label] > button[data-view].active > .nav-icon svg{stroke:#a8e3d0!important;stroke-width:1.85!important}
  body > nav.nav[aria-label] > button[data-view] > span:not(.nav-icon){
-  display:block!important;position:static!important;line-height:14px!important;margin:0!important;padding:0!important;
+  display:block!important;position:static!important;line-height:12px!important;margin:0!important;padding:0!important;
  }
  body > nav.nav[aria-label] > button[data-view]:focus-visible{outline:2px solid #a8e3d0!important;outline-offset:-4px!important;border-radius:12px!important}
  body > main.shell{padding-bottom:calc(var(--cosmos-dock-height) + var(--cosmos-dock-bottom) + 6px)!important}
@@ -5336,38 +5336,48 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
 
 
 <style id="cosmos-fluted-background-v1">
-/* Fluted Background-inspired light through ribbed glass.
-   Additive, translucent CSS layer; never replaces the scene or seasonal canvas. */
+/* Full-bleed frosted light. Fine luminous ribs, no dark stripe pattern,
+   particle layer or external rendering dependency. */
+#cosmosScene[data-background-mode="fluted"]{
+ background:linear-gradient(145deg,#183d4b 0%,#122e42 48%,#232c48 100%)!important;
+}
+#cosmosScene[data-background-mode="fluted"]::before{
+ animation:none!important;
+ background:radial-gradient(ellipse at 18% 24%,rgba(81,180,185,.24),transparent 56%),
+ radial-gradient(ellipse at 86% 75%,rgba(125,110,197,.21),transparent 57%)!important;
+ opacity:1!important;filter:none!important;transform:none!important;
+}
 #cosmosScene > .cosmos-fluted-light{
  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
- --fluted-rib:20px;
- --fluted-blue:rgba(64,154,183,.28);
- --fluted-mint:rgba(99,192,178,.19);
- --fluted-violet:rgba(119,91,174,.14);
- background:repeating-linear-gradient(90deg,
- rgba(0,12,23,.11) 0px,rgba(151,224,232,.055) 1px,
- rgba(123,204,221,.025) 4px,transparent 9px,
- rgba(0,14,27,.045) 16px,rgba(0,12,23,.11) var(--fluted-rib));
- opacity:.72;
+ --fluted-rib:15px;
+ --fluted-blue:rgba(95,177,223,.52);
+ --fluted-mint:rgba(105,220,199,.44);
+ --fluted-violet:rgba(155,132,221,.40);
+ background:none;opacity:1;
 }
 #cosmosScene > .cosmos-fluted-light::before{
- content:"";position:absolute;inset:-3% -12%;pointer-events:none;
+ content:"";position:absolute;inset:-5% -16%;pointer-events:none;
  background:
- radial-gradient(ellipse 12% 68% at 18% 42%,var(--fluted-blue),transparent 100%),
- radial-gradient(ellipse 15% 70% at 51% 48%,var(--fluted-mint),transparent 100%),
- radial-gradient(ellipse 12% 65% at 84% 48%,var(--fluted-violet),transparent 100%);
- opacity:.58;
+ radial-gradient(ellipse 10% 110% at 15% 50%,var(--fluted-mint),transparent 100%),
+ radial-gradient(ellipse 13% 100% at 43% 42%,var(--fluted-blue),transparent 100%),
+ radial-gradient(ellipse 11% 110% at 78% 58%,var(--fluted-violet),transparent 100%);
+ opacity:.76;
  animation:cosmos-fluted-drift-v1 28s ease-in-out infinite;
 }
-#cosmosScene[data-theme="galaxy"] > .cosmos-fluted-light{--fluted-violet:rgba(149,110,211,.23)}
-#cosmosScene[data-theme="forest"] > .cosmos-fluted-light{--fluted-mint:rgba(107,183,148,.24)}
-#cosmosScene[data-theme="sunrise"] > .cosmos-fluted-light{--fluted-violet:rgba(192,151,109,.17)}
+#cosmosScene > .cosmos-fluted-light::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,rgba(208,248,255,.065) 0px,rgba(208,248,255,.028) 2px,transparent 6px,transparent var(--fluted-rib));
+ opacity:.72;
+}
+#cosmosScene[data-theme="galaxy"] > .cosmos-fluted-light{--fluted-violet:rgba(167,142,232,.48)}
+#cosmosScene[data-theme="forest"] > .cosmos-fluted-light{--fluted-mint:rgba(111,224,175,.48)}
+#cosmosScene[data-theme="sunrise"] > .cosmos-fluted-light{--fluted-violet:rgba(230,177,151,.37)}
 @keyframes cosmos-fluted-drift-v1{
- 0%,100%{transform:translateX(-7%);opacity:.46}
- 50%{transform:translateX(7%);opacity:.76}
+ 0%,100%{transform:translateX(-7%);opacity:.66}
+ 50%{transform:translateX(7%);opacity:.88}
 }
 @media(max-width:720px){
- #cosmosScene > .cosmos-fluted-light{--fluted-rib:20px;opacity:.56}
+ #cosmosScene > .cosmos-fluted-light{--fluted-rib:15px}
  #cosmosScene > .cosmos-fluted-light::before{animation-duration:22s}
 }
 #cosmosScene[data-fluted-paused="true"] > .cosmos-fluted-light::before,
@@ -5375,7 +5385,7 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
 #cosmosScene[data-background-mode="fluted"]::after{content:none!important;display:none!important;animation:none!important}
 #cosmosScene[data-background-mode="fluted"] > .cosmos-seasonal-canvas{display:none!important}
 @media(prefers-reduced-motion:reduce){
- #cosmosScene > .cosmos-fluted-light::before{animation:none;transform:none;opacity:.42}
+ #cosmosScene > .cosmos-fluted-light::before{animation:none;transform:none;opacity:.72}
 }
 </style>
 <script id="cosmos-fluted-background-visibility-v1">
@@ -5395,12 +5405,7 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
    to the large viewport in an installed PWA; controls stay in safe area. */
 @media(max-width:720px), (display-mode:standalone) and (pointer:coarse){
  html{
-  background:
-   repeating-linear-gradient(90deg,rgba(0,12,23,.06) 0px,rgba(151,224,232,.03) 1px,transparent 9px,rgba(0,12,23,.06) 20px),
-   radial-gradient(ellipse at 12% 20%,rgba(63,126,138,.32),transparent 42%),
-   radial-gradient(ellipse at 88% 72%,rgba(89,67,120,.24),transparent 42%),
-   radial-gradient(ellipse at 54% 6%,rgba(100,139,132,.13),transparent 36%),
-   linear-gradient(145deg,#0c2734 0%,#071b28 58%,#0d2938 100%)!important;
+  background:linear-gradient(145deg,#183d4b 0%,#122e42 48%,#232c48 100%)!important;
   background-attachment:fixed!important;
   width:100%!important;height:100%!important;min-height:100%!important;
   overflow:hidden!important;
@@ -5440,6 +5445,54 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
 @media(max-width:720px), (display-mode:standalone) and (pointer:coarse){
  html{background-color:#0b2230!important;background-attachment:scroll!important;color-scheme:dark}
  body{background:#0b2230!important;color-scheme:dark}
+}
+</style>
+
+<style id="cosmos-glass-compact-v6">
+/* Scoped visual refresh: preserve the DOM, state, calendar events and actions. */
+body #homeView #todayList > .supp,
+body #calendarView #dayHistory .supp{
+ background:linear-gradient(145deg,rgba(116,173,187,.17),rgba(17,47,63,.76))!important;
+ border-color:rgba(214,243,243,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(245,255,255,.11),0 4px 14px rgba(8,28,40,.16)!important;
+}
+body #homeView #todayList > .supp.done,
+body #calendarView #dayHistory .supp.done{
+ background:linear-gradient(145deg,rgba(78,156,139,.28),rgba(13,52,61,.76))!important;
+ border-color:rgba(150,225,199,.35)!important;
+}
+body #calendarView > .panel{
+ background:linear-gradient(145deg,rgba(38,77,91,.76),rgba(14,39,55,.88))!important;
+ border-color:rgba(211,238,238,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(245,255,255,.10),0 12px 30px rgba(5,22,32,.15)!important;
+}
+body #calendarView .day:not(.selected):not(.holiday-day):not(.today){
+ background:rgba(204,237,239,.055)!important;
+ border-color:rgba(212,240,240,.12)!important;
+}
+body #calendarView .day.selected{
+ background:linear-gradient(145deg,rgba(104,198,181,.40),rgba(60,125,147,.33))!important;
+ border-color:#a1e2d3!important;
+}
+body #calendarView .day.holiday-day.selected{
+ background:linear-gradient(145deg,rgba(157,92,91,.58),rgba(95,53,69,.52))!important;
+ border-color:rgba(236,174,157,.78)!important;
+}
+body #calendarView .day:focus-visible{
+ outline:2px solid #d6fff5!important;outline-offset:-3px!important;
+}
+body #calendarView .selected-day-result .progress-track span{
+ background:linear-gradient(90deg,#67c7c1,#b7e7c4)!important;
+}
+@media(max-width:720px){
+ body #calendarView > .panel{padding:10px!important;gap:10px!important;border-radius:18px!important}
+ body #calendarView .calendar{gap:4px!important}
+ body #calendarView .day{min-height:44px!important;height:auto!important;padding:5px 2px!important;border-radius:10px!important}
+ body #calendarView .dayname{min-height:22px!important;padding:3px 0!important}
+ body #calendarView .selected-day-toolbar,
+ body #calendarView .selected-day-result{padding:10px!important;border-radius:13px!important}
+ body #homeView #todayList > .supp,
+ body #calendarView #dayHistory .supp{border-radius:14px!important}
 }
 </style>
 
