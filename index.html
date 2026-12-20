@@ -5716,6 +5716,20 @@ html:root body > nav.nav[aria-label] > button[data-view].active svg{stroke:#99f2
  html:root body > main.shell{top:env(safe-area-inset-top,0px)!important;padding-top:8px!important}
  html:root body main.shell #profileView.view.active > .panel.profile-card{padding:12px 5px!important}
 }
+/* On iOS, the installed window can end above the physical screen.
+   Match the canvas and the native edge without resizing the scroll area. */
+@supports (-webkit-touch-callout:none){
+ @media (display-mode:standalone),(display-mode:fullscreen){
+  html:root,html:root body{
+   background:#020307!important;
+  }
+  html:root body > #cosmosScene[data-background-mode="fluted"]{
+   background:linear-gradient(to bottom,transparent 76%,rgba(2,3,7,.12) 82%,rgba(2,3,7,.58) 92%,rgba(2,3,7,.96) 98%,#020307 100%),
+    radial-gradient(ellipse 125% 54% at 50% 91%,rgba(128,104,255,.52),rgba(78,80,240,.29) 34%,rgba(36,40,140,.10) 60%,transparent 76%),
+    radial-gradient(ellipse 76.4% 66.7% at 50% -14%,rgba(52,78,230,.22),transparent 70%),#020307!important;
+  }
+ }
+}
 </style>
 <!-- Lumen Sidebar · Buddilov Drops · adapted for COSMOS -->
 <style id="cosmos-lumen-ui">
