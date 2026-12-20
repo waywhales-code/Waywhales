@@ -1866,6 +1866,9 @@ const STORAGE_KEY='cosmos.language';
 // Isolated, fail-safe language layer; app startup must never depend on translation.
 const locales={ru:'ru-RU',kk:'kk-KZ',uk:'uk-UA',en:'en-US'};
 const phrases={
+'Напоминания':['Reminders','Нагадування','Еске салғыштар'],
+'Меню COSMOS':['COSMOS menu','Меню COSMOS','COSMOS мәзірі'],
+'Закрыть меню':['Close menu','Закрити меню','Мәзірді жабу'],
 'На этот день нет приёмов.':['No entries for this day.','На цей день немає прийомів.','Бұл күнге қабылдау жоқ.'],
 'Неделя':['Week','Тиждень','Апта'],
 'Месяц':['Month','Місяць','Ай'],
@@ -5716,4 +5719,133 @@ html:root body > nav.nav[aria-label] > button[data-view].active svg{stroke:#99f2
  html:root body main.shell #profileView.view.active > .panel.profile-card{padding:12px 5px!important}
 }
 </style>
+<!-- Lumen Sidebar · Buddilov Drops · adapted for COSMOS -->
+<style id="cosmos-lumen-ui">
+html.lumen{--top-space:calc(64px + env(safe-area-inset-top,0px));--floor:env(safe-area-inset-bottom,0px)}
+html.lumen:root body > main.shell{
+ inset:var(--top-space) 0 0!important;max-height:none!important;height:auto!important;
+ padding:6px max(16px,env(safe-area-inset-right)) calc(16px + var(--floor)) max(16px,env(safe-area-inset-left))!important;
+ scroll-padding-bottom:calc(16px + var(--floor))!important;
+}
+html.lumen body > main.shell > header.top{
+ position:fixed!important;inset:env(safe-area-inset-top,0px) 0 auto!important;
+ margin:0 auto!important;padding:0 95px 0 0!important;box-sizing:border-box!important;
+ width:calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;
+ max-width:1038px!important;min-height:64px!important;height:64px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ background:none!important;box-shadow:none!important;border:none!important;z-index:9980!important;
+ transform:none!important;overflow:visible!important;
+}
+html.lumen main.shell>.top .brand{gap:10px!important;margin:0!important}
+html.lumen main.shell>.top .brand-name{font:700 18px/1.1 system-ui!important;letter-spacing:.065em!important}
+html.lumen main.shell>.top .brand-name small{font:500 9px/1.2 system-ui!important;letter-spacing:.22em!important}
+html.lumen #cosmosLanguageToggle{background:none!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-width:0!important;padding:0 3px!important}
+html.lumen:root body #cosmosScene[data-background-mode="fluted"] .cosmos-fluted-light::before{
+ background:radial-gradient(ellipse 52% 72% at 20% 10%,#30478c,transparent),radial-gradient(ellipse 58% 80% at 85% 50%,#413778,transparent)!important;
+}
+html.lumen #lumenToggle,#lumenMenu #lumenClose{
+ display:grid!important;place-items:center!important;position:relative!important;
+ width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;
+ border:0!important;border-radius:14px!important;padding:0!important;overflow:hidden!important;
+ background:linear-gradient(150deg,#7e9bff,#4560ff 38%,#3a2fd6 70%,#6a3cf0)!important;
+ box-shadow:inset 0 1px 0 #ffffff66,inset 0 -2px 6px #0a063c55!important;color:white!important;
+}
+#lumenToggle svg,#lumenClose svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#lumenToggle::after{content:"";position:absolute;inset:-10% 110% -10% -50%;background:linear-gradient(90deg,transparent,#ffffff70,transparent);transform:skewX(-20deg)}
+#lumenToggle:active::after{transform:translateX(420%) skewX(-20deg);transition:transform .35s}
+#lumenMenu{
+ position:fixed;inset:calc(env(safe-area-inset-top,0px) + 10px) auto auto max(calc((100vw - 1038px)/2),calc(12px + env(safe-area-inset-left,0px)));
+ margin:0;padding:10px;width:min(288px,calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
+ max-height:calc(100dvh - var(--top-space) - var(--floor) + 40px);overflow:auto;
+ color:#fff;background:radial-gradient(120% 40% at 50% 0%,#8296ff29,transparent 70%),radial-gradient(120% 30% at 50% 100%,#826eff1f,transparent 70%),linear-gradient(180deg,#ffffff0d,transparent 40%),#0c0e24df;
+ backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
+ border:1px solid #adb9ff42;border-radius:24px;box-shadow:inset 0 1px #ffffff20,0 20px 52px #00001852;
+ font:500 15px/1.35 system-ui;transform-origin:26px 26px;
+}
+#lumenMenu:not([open]){display:none!important}
+#lumenMenu::backdrop{background:transparent}
+#lumenMenu[open]{animation:lumenOpen .32s cubic-bezier(.16,1,.3,1)}
+@keyframes lumenOpen{from{opacity:0;transform:scale(.75);clip-path:inset(0 75% 75% 0 round 20px)}to{opacity:1;transform:none;clip-path:inset(0 round 24px)}}
+#lumenMenu .lumenTitle{display:flex;align-items:center;gap:12px;padding:0 0 12px;letter-spacing:.09em}
+#lumenMenu .lumenTitle small{display:block;color:#bbc5ec;font-size:10px;letter-spacing:.18em}
+#lumenMenu #lumenClose{margin-left:auto;background:#ffffff0b!important;box-shadow:none!important}
+#lumenMenu #lumenLinks.nav{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:start!important;
+ position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-width:0!important;
+ height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;
+ gap:4px!important;padding:0!important;margin:0!important;overflow:visible!important;
+ background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#lumenMenu #lumenLinks::before,#lumenMenu #lumenLinks::after,#lumenMenu #lumenLinks button::before,#lumenMenu #lumenLinks button::after{display:none!important}
+#lumenMenu #lumenLinks button[data-view],#lumenMenu .shortcut{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ gap:12px!important;flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;
+ height:46px!important;min-height:46px!important;max-height:46px!important;transform:none!important;padding:0 12px!important;margin:0!important;
+ font:500 15px/1.25 system-ui!important;color:#e3e7ff!important;-webkit-text-fill-color:currentColor!important;
+ background:none!important;box-shadow:none!important;border:none!important;border-radius:13px!important;
+}
+#lumenMenu #lumenLinks button[data-view] span:not(.nav-icon){display:block!important;font:inherit!important;color:inherit!important;position:static!important;transform:none!important}
+#lumenMenu #lumenLinks button[data-view] .nav-icon,#lumenMenu #lumenLinks button[data-view] svg,#lumenMenu .shortcut svg{
+ display:block!important;width:22px!important;height:22px!important;flex:0 0 22px!important;position:static!important;transform:none!important;margin:0!important;padding:0!important;
+ stroke:currentColor!important;stroke-width:1.65!important;fill:none!important;stroke-linecap:round;stroke-linejoin:round;
+}
+#lumenMenu #lumenLinks button[data-view].active{color:white!important;background:linear-gradient(105deg,#7d8cff40,#9a8cff24)!important;box-shadow:inset 0 1px #ffffff38,inset 0 0 0 1px #b0a8ff35!important}
+#lumenMenu .shortcuts{border-top:1px solid #ffffff1a;padding-top:7px;margin-top:8px}
+#lumenMenu .shortcut:hover,#lumenMenu #lumenLinks button[data-view]:not(.active):hover{background:#ffffff0e!important}
+#lumenMenu button:focus-visible,#lumenToggle:focus-visible{outline:2px solid #acbcff!important;outline-offset:-2px}
+@media(max-width:720px){
+ html.lumen #todayLabel{display:none!important}
+ html.lumen main.shell>.hero h1#greeting{font-size:clamp(23px,6.6vw,31px)!important;line-height:1.14!important;overflow-wrap:anywhere}
+ html.lumen main.shell>.hero .hero-progress-wrap{min-width:0!important;width:82px!important;flex:0 0 82px!important}
+ html.lumen main.shell>.hero .hero-row>div:first-child{min-width:0}
+ html.lumen main.shell>.hero .daily-quote blockquote{font-size:16px!important}
+ html.lumen main.shell>.hero{margin-bottom:5px!important}
+ html.lumen main.shell #homeView #planDaySwitch button{background:none!important;border:0!important;box-shadow:none!important;padding:0 3px!important;min-width:0!important;font-size:clamp(10px,2.9vw,13px)!important}
+ html.lumen main.shell #homeView #planDaySwitch button.active{color:#c6cdff!important;text-decoration:underline;text-underline-offset:7px}
+}
+@media(prefers-reduced-motion:reduce){#lumenMenu[open]{animation:none}#lumenToggle::after{display:none}}
+</style>
+<dialog id="lumenMenu" aria-label="Меню COSMOS">
+<div class="lumenTitle"><div>COSMOS<small>WAYWHALES</small></div><button id="lumenClose" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="shortcuts">
+<button type="button" class="shortcut" data-target="openAiChat"><svg viewBox="0 0 24 24"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/></svg>COSMOS AI</button>
+<button type="button" class="shortcut" data-target="openReminderSettings"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 1 1 14 0v3l2 4H3l2-4zM10 20q2 3 4 0"/></svg><span>Напоминания</span></button>
+</div></dialog>
+<script id="cosmos-lumen-behaviour">
+(()=>{
+ const dialog=document.getElementById('lumenMenu'),nav=document.querySelector('nav.nav'),mark=document.querySelector('.brand-mark');
+ if(!dialog.showModal||!nav||!mark)return;
+ const toggle=document.createElement('button');
+ toggle.id='lumenToggle';toggle.type='button';
+ toggle.setAttribute('aria-label','Меню COSMOS');toggle.setAttribute('aria-haspopup','dialog');
+ toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',dialog.id);
+ toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h13M3 18h18"/></svg>';
+ const close=()=>{if(dialog.open)dialog.close();toggle.setAttribute('aria-expanded','false')};
+ const sync=()=>nav.querySelectorAll('[data-view]').forEach(b=>b.classList.contains('active')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ toggle.onclick=()=>{
+  const lang=document.getElementById('cosmosLanguageMenu');
+  if(lang)lang.hidden=true;
+  document.getElementById('cosmosLanguageToggle')?.setAttribute('aria-expanded','false');
+  sync();dialog.showModal();toggle.setAttribute('aria-expanded','true');
+  nav.querySelector('.active')?.focus({preventScroll:true});
+ };
+ dialog.addEventListener('close',()=>toggle.setAttribute('aria-expanded','false'));
+ document.getElementById('lumenClose').onclick=close;
+ dialog.addEventListener('click',e=>{
+  if(e.target===dialog){
+   const b=dialog.getBoundingClientRect();
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close();
+  }
+  const action=e.target.closest('[data-target]');
+  if(action){close();document.getElementById(action.dataset.target)?.click()}
+ });
+ window.addEventListener('click',e=>{
+  if(dialog.open&&nav.contains(e.target)&&e.target.closest('[data-view]')){
+   close();queueMicrotask(sync);
+  }
+ },true);
+ nav.id='lumenLinks';dialog.querySelector('.shortcuts').before(nav);
+ mark.replaceWith(toggle);document.documentElement.classList.add('lumen');
+})();
+</script>
 </body></html>
