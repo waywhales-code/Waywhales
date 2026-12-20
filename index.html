@@ -2109,6 +2109,7 @@ document.dispatchEvent(new Event('cosmos-language-change'));
 </script>
 
 
+<style id="cosmos-mobile-form-intrinsic-fit">
 /* Mobile-safe supplement editor: prevent intrinsic form controls from widening the dialog. */
 @media(max-width:720px){
  #suppModal{padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));align-items:center;overflow-y:auto}
@@ -2121,6 +2122,7 @@ document.dispatchEvent(new Event('cosmos-language-change'));
  #suppModal .dialog-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #suppModal .dialog-actions .btn{min-width:0;width:100%;padding-inline:8px}
 }
+</style>
 
 <style id="cosmos-mobile-layout-correction">
 /* One scroll container for the app: no document-level blank tail. */
@@ -5493,6 +5495,41 @@ body #calendarView .selected-day-result .progress-track span{
  body #calendarView .selected-day-result{padding:10px!important;border-radius:13px!important}
  body #homeView #todayList > .supp,
  body #calendarView #dayHistory .supp{border-radius:14px!important}
+}
+@media(min-width:721px){
+ body > nav.nav[aria-label]{
+  position:fixed!important;inset:auto auto 12px 50%!important;transform:translateX(-50%)!important;
+  width:min(440px,calc(100% - 32px))!important;max-width:440px!important;min-width:0!important;
+  height:52px!important;min-height:52px!important;max-height:52px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:2px!important;margin:0!important;gap:3px!important;
+  border-radius:17px!important;border:1px solid rgba(217,244,240,.22)!important;
+  background:linear-gradient(160deg,rgba(49,92,108,.73),rgba(15,35,49,.89))!important;
+  box-shadow:0 6px 24px rgba(0,14,24,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+ }
+ body > nav.nav[aria-label]::before,body > nav.nav[aria-label]::after{content:none!important;display:none!important}
+ body > nav.nav[aria-label] > button[data-view],
+ body > nav.nav[aria-label] > button[data-view].active{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;margin:0!important;
+  padding:2px 6px!important;gap:1px!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;flex-direction:column!important;
+  background:transparent!important;box-shadow:none!important;border:0!important;border-radius:12px!important;
+  color:#d5e8e8!important;-webkit-text-fill-color:currentColor!important;font-size:11px!important;line-height:12px!important;
+ }
+ body > nav.nav[aria-label] > button[data-view].active{
+  background:rgba(151,221,214,.14)!important;color:#effffb!important;
+ }
+ body > nav.nav[aria-label] > button[data-view] > .nav-icon{
+  width:29px!important;height:29px!important;flex:0 0 29px!important;margin:0!important;padding:0!important;
+ }
+ body > nav.nav[aria-label] > button[data-view] > .nav-icon svg{
+  width:29px!important;height:29px!important;stroke:currentColor!important;
+ }
+ body > nav.nav[aria-label] > button[data-view]::before,
+ body > nav.nav[aria-label] > button[data-view]::after{content:none!important;display:none!important}
+ body > nav.nav[aria-label] > button[data-view]:focus-visible{outline:2px solid #a8e3d0!important;outline-offset:-3px!important}
 }
 </style>
 
