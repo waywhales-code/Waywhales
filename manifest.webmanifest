@@ -6,8 +6,8 @@
   "scope": "/Waywhales/",
   "display_override": ["fullscreen", "standalone"],
   "display": "standalone",
-  "background_color": "#193954",
-  "theme_color": "#193954",
+  "background_color": "#050506",
+  "theme_color": "#050506",
   "description": "COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales.",
   "icons": [
     {
