@@ -5723,13 +5723,21 @@ html:root body > nav.nav[aria-label] > button[data-view].active svg{stroke:#99f2
 <style id="cosmos-lumen-ui">
 /* One viewport, two rows. Only the content scrolls. */
 html.lumen:root{
+ --app-height:100vh;
  --floor:env(safe-area-inset-bottom,0px);
  --ceiling:env(safe-area-inset-top,0px);
  --bar-size:64px;
  --top-space:calc(var(--bar-size) + var(--ceiling));
  --gutter-left:max(16px,env(safe-area-inset-left,0px));
  --gutter-right:max(16px,env(safe-area-inset-right,0px));
- height:100%!important;min-height:0!important;overflow:hidden!important;
+ height:var(--app-height)!important;min-height:0!important;overflow:hidden!important;
+}
+/* Browser chrome changes height in a regular tab. In a Home Screen app,
+   size the document and its scroll grid to the same full viewport. */
+@supports (height:100dvh){
+ @media (display-mode:browser), (display-mode:minimal-ui){
+  html.lumen:root:not(.ios-installed){--app-height:100dvh}
+ }
 }
 @media(max-width:720px),(pointer:coarse){
  html.lumen:root{--bar-size:50px}
@@ -5739,7 +5747,7 @@ html.lumen:root{
 }
 html.lumen:root body{
  position:relative!important;inset:auto!important;margin:0!important;
- width:100%!important;height:100%!important;height:100dvh!important;
+ width:100%!important;height:var(--app-height)!important;
  min-height:0!important;max-height:none!important;
  display:grid!important;grid-template-columns:minmax(0,1fr);
  grid-template-rows:auto minmax(0,1fr);gap:0!important;
@@ -5798,7 +5806,7 @@ html.lumen #lumenToggle,#lumenMenu #lumenClose{
 #lumenMenu{
  position:fixed;inset:calc(env(safe-area-inset-top,0px) + 10px) auto auto max(calc((100vw - 1038px)/2),calc(12px + env(safe-area-inset-left,0px)));
  margin:0;padding:10px;width:min(288px,calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
- max-height:calc(100dvh - var(--ceiling) - var(--floor) - 20px);overflow:auto;
+ max-height:calc(var(--app-height) - var(--ceiling) - var(--floor) - 20px);overflow:auto;
  color:#fff;background:radial-gradient(120% 40% at 50% 0%,#8296ff29,transparent 70%),radial-gradient(120% 30% at 50% 100%,#826eff1f,transparent 70%),linear-gradient(180deg,#ffffff0d,transparent 40%),#0c0e24df;
  backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
  border:1px solid #adb9ff42;border-radius:24px;box-shadow:inset 0 1px #ffffff20,0 20px 52px #00001852;
@@ -5892,6 +5900,7 @@ html.lumen #lumenToggle,#lumenMenu #lumenClose{
  mark.replaceWith(toggle);
  document.body.insertBefore(header,document.querySelector('main.shell'));
  document.documentElement.classList.add('lumen');
+ if(navigator.standalone===true)document.documentElement.classList.add('ios-installed');
 })();
 </script>
 <style id="cosmos-action-contrast">
