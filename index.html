@@ -5926,7 +5926,75 @@ html.lumen:root body main.shell #profileView .section-glass :is(.push-privacy-no
 const cv=document.getElementById('cosmosContours'),hero=document.querySelector('main.shell > .hero');
 const CFG={count:90000,size:1.5,levels:4,alpha:.36,calm:.85,loop:36};
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false});
-if(!gl)return;
+const cpu=gl?null:softwareField(cv.getContext('2d'));
+// Canvas fallback: sample the shader's simplex field on a grid, then project seeds.
+function softwareField(ctx){
+ const mod=x=>x-Math.floor(x/289)*289,perm=x=>mod((34*x+1)*x);
+ function corner(i,j,k,x,y,z){
+  const m=.6-x*x-y*y-z*z;if(m<=0)return 0;
+  const h=perm(perm(perm(k)+j)+i)%49;
+  let a=(2*Math.floor(h/7)+.5)/7-1,b=(2*(h%7)+.5)/7-1;
+  const c=1-Math.abs(a)-Math.abs(b);
+  if(c<=0){a+=a<0?1:-1;b+=b<0?1:-1}
+  return m*m*m*m*(1.792842914-.853734721*(a*a+b*b+c*c))*(x*a+y*b+z*c);
+ }
+ function sn(x,y,z){
+  const s=(x+y+z)/3,i=Math.floor(x+s),j=Math.floor(y+s),k=Math.floor(z+s),t=(i+j+k)/6;
+  x+=t-i;y+=t-j;z+=t-k;
+  const gx=+(x>=y),gy=+(y>=z),gz=+(z>=x);
+  const a=gx*(1-gz),b=gy*(1-gx),c=gz*(1-gy),d=Math.max(gx,1-gz),e=Math.max(gy,1-gx),f=Math.max(gz,1-gy);
+  return 42*(corner(i,j,k,x,y,z)+corner(i+a,j+b,k+c,x-a+1/6,y-b+1/6,z-c+1/6)+
+   corner(i+d,j+e,k+f,x-d+1/3,y-e+1/3,z-f+1/3)+corner(i+1,j+1,k+1,x-.5,y-.5,z-.5));
+ }
+ const N=28000,seeds=new Float32Array(N*3);
+ let seed=1234567;for(let i=0;i<seeds.length;i++)seeds[i]=(seed=seed*16807%2147483647)/2147483647;
+ const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ return function paint(W,H,dpr,r){
+  const asp=W/H,A=clock/1000/CFG.loop*Math.PI*2,C=Math.cos(A),S=Math.sin(A);
+  const scale=42,ox=Math.ceil((asp*1.08+.28)*scale),oy=59,n=2*ox+1;
+  const field=new Float32Array(n*(2*oy+1)),mask=new Float32Array(field.length);
+  for(let j=0;j<=2*oy;j++)for(let i=0;i<n;i++){
+   const x=(i-ox)/scale,y=(j-oy)/scale;
+   field[j*n+i]=CFG.levels*(sn(.62*x+.22*C,.62*y+.22*S,0)+.3*sn(1.3*x-.14*S,1.3*y+.14*C,4));
+   mask[j*n+i]=smooth((sn(x*.5+.12*S,y*.5+.12*C,9)+.45)/.75);
+  }
+  ctx.fillStyle='#050506';ctx.globalAlpha=1;ctx.fillRect(0,0,W,H);ctx.fillStyle='#ededf0';
+  const size=CFG.size*dpr;
+  for(let i=0;i<seeds.length;i+=3){
+   let x=(seeds[i]*2-1)*asp*1.08,y=(seeds[i+1]*2-1)*1.08,gx,gy,g,idx;
+   const z=seeds[i+2];
+   for(let j=0;j<2;j++){
+    const u=x*scale+ox,v=y*scale+oy,X=Math.floor(u),Y=Math.floor(v),a=u-X,b=v-Y;
+    idx=Y*n+X;
+    const f=field[idx],fx=field[idx+1]-f,fy=field[idx+n]-f,m=field[idx+n+1]-f-fx-fy;
+    const value=f+fx*a+fy*b+m*a*b;
+    gx=(fx+m*b)*scale;gy=(fy+m*a)*scale;g=Math.hypot(gx,gy);
+    const step=(value-Math.round(value))/Math.max(g*g,2.2);x-=gx*step;y-=gy*step;
+   }
+   if(!mask[idx]||g<.6)continue;
+   const spread=(z-.5)**3*.176/g;
+   x+=gx*spread+((z*91.7)%1-.5)*.004;y+=gy*spread+((z*53.3)%1-.5)*.004;
+   let dx=0,dy=0,glow=0;
+   for(let j=0;j<18;j+=3)if(trail[j+2]>.001){
+    const ax=x-trail[j]*asp,ay=y-trail[j+1],w=Math.exp(-(ax*ax+ay*ay)/.05)*trail[j+2];
+    dx+=ax*w;dy+=ay*w;
+   }
+   x+=dx*.9;y+=dy*.9;
+   for(let j=0;j<12;j+=4)if(waves[j+3]){
+    const ax=x-waves[j]*asp,ay=y-waves[j+1],dist=Math.hypot(ax,ay),delta=dist-waves[j+2],w=Math.exp(-delta*delta/.004)*waves[j+3];
+    x+=ax*w*.035/Math.max(.001,dist);y+=ay*w*.035/Math.max(.001,dist);glow+=w;
+   }
+   const px=(W+x*H)/2,py=(1-y)*H/2;
+   let alpha=CFG.alpha*mask[idx]*smooth((g-.6)/1.2)*(.75+.25*z)*(1+glow);
+   if(r&&r.height&&r.bottom>0){
+    const q=Math.hypot(Math.max(0,r.left*dpr-px,px-r.right*dpr)/W,Math.max(0,r.top*dpr-py,py-r.bottom*dpr)/H);
+    alpha*=1-CFG.calm*(1-smooth(q/.3));
+   }
+   ctx.globalAlpha=Math.min(1,alpha);ctx.fillRect(px-size/2,py-size/2,size,size);
+  }
+ };
+}
+
 const VS=`attribute vec3 a;
 uniform float uT;uniform vec2 uRes;uniform vec3 uTr[6];uniform vec4 uRip[3];uniform float uSize;uniform float uLev;uniform float uDpr;
 varying highp float vA;
@@ -5979,6 +6047,7 @@ void main(){vec2 c=gl_PointCoord-.5;float r=dot(c,c);if(r>.25)discard;
  gl_FragColor=vec4(vec3(.93,.93,.95)*a,a);}`;
 let pr,U;
 function setup(){
+ if(cpu){cv.dataset.renderer='canvas2d';return}
  pr=gl.createProgram();
  for(const [type,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){
   const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
@@ -6010,14 +6079,14 @@ function request(){
 function draw(now){
  frame=0;
  if(document.hidden||lost)return;
- if(last&&now-last<32&&!reduce.matches){request();return}
+ if(last&&now-last<(cpu?66:32)&&!reduce.matches){request();return}
  const dt=last?Math.min(50,now-last):0;last=now;
  if(!reduce.matches)clock+=dt;
  const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
  if(!w||!h)return;
  const W=Math.round(w*d),H=Math.round(h*d);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
- gl.viewport(0,0,W,H);
+ if(gl)gl.viewport(0,0,W,H);
  const k=1-Math.exp(-dt*.004);x+=(tx-x)*k;y+=(ty-y)*k;m+=(tm-m)*k;
  hist.unshift([clock,x,y,m]);if(hist.length>32)hist.pop();
  for(let i=0;i<6;i++){
@@ -6026,10 +6095,12 @@ function draw(now){
  }
  waves.fill(0);
  if(!reduce.matches)rips.forEach(([rx,ry,t],i)=>{const a=(clock-t)/1000;waves.set([rx,ry,a*.9,Math.max(0,1-a/1.6)],i*4)});
+ const rect=hero?.getBoundingClientRect();
+ if(cpu){cpu(W,H,d,rect);if(!reduce.matches)request();return}
  gl.clear(gl.COLOR_BUFFER_BIT);
  gl.uniform1f(U.T,(clock/1000/CFG.loop)%1);gl.uniform2f(U.Res,W,H);gl.uniform1f(U.Dpr,d);
  gl.uniform3fv(U.Tr,trail);gl.uniform4fv(U.Rip,waves);
- const r=hero?.getBoundingClientRect();
+ const r=rect;
  if(r&&r.height&&r.bottom>0){
   gl.uniform4f(U.Calm,r.left/w,1-r.bottom/h,r.right/w,1-r.top/h);gl.uniform1f(U.CalmK,CFG.calm);
  }else gl.uniform1f(U.CalmK,0);
