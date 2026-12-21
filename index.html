@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#193954"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
+<meta name="theme-color" content="#050506"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="/Waywhales/apple-touch-icon.png?v=9"><meta name="description" content="COSMOS — дневник заботы о теле, душе и внутренней гармонии. by Waywhales."><meta name="cosmos-ai-endpoint" content="https://long-haze-d1a9bady-cosmos-api.waywhales.workers.dev/">
 <meta name="cosmos-push-endpoint" content="https://cosmos-push.waywhales.workers.dev">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png"><link rel="icon" href="./apple-touch-icon.png?v=9" type="image/png">
 <title>COSMOS ✦</title><meta name="apple-mobile-web-app-title" content="COSMOS">
@@ -761,7 +761,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </style>
 
 </head>
-<body><div class="cosmos-scene" id="cosmosScene" data-background-mode="fluted" aria-hidden="true"><div class="cosmos-fluted-light" aria-hidden="true"></div></div><main class="shell">
+<body><div class="cosmos-scene" id="cosmosScene" data-background-mode="contour" aria-hidden="true"><canvas id="cosmosContours" aria-hidden="true"></canvas></div><main class="shell">
 <header class="top"><div class="brand"><span class="brand-mark">✦</span><span class="brand-name">COSMOS<small>WAYWHALES</small></span></div><div class="date-pill" id="todayLabel"></div></header>
 <section class="hero"><div class="hero-row"><div><div class="eyebrow">Ваш спокойный ритм</div><h1 id="greeting">Добро пожаловать</h1><p>Маленькие шаги заботы о себе — день за днём.</p></div><div class="hero-progress-wrap"><div class="progress-ring" id="progress">0%</div><div class="hero-progress-caption" id="progressCaption">Сегодня: 0 из 0 приёмов</div></div></div><div class="daily-quote section-glass"><div class="quote-label">Мысль дня <span>✦</span></div><blockquote id="dailyQuote">Большие перемены начинаются с маленьких шагов.</blockquote><div class="quote-signature">— WAYWHALES</div></div></section>
 <section id="homeView" class="view active"><div class="grid"><div class="panel section-glass"><div class="section-head plan-section-head"><div><h2 id="planDayTitle">Сегодня</h2><p class="sub" id="todaySub">Ваш план приёма</p></div><button class="btn small" id="addBtn">＋ Добавить</button></div><div class="plan-day-switch" id="planDaySwitch" aria-label="Выбор дня"><button type="button" data-plan-offset="0" class="active">Сегодня</button><button type="button" data-plan-offset="1">Завтра</button><button type="button" data-plan-offset="2">Послезавтра</button><button type="button" data-plan-offset="3">Через 3 дня</button></div><div id="todayList" class="supp-list"></div></div><aside class="panel section-glass"><h2>Ваш ритм</h2><p class="sub">Небольшая статистика за выбранный день</p><div class="stat-grid"><div class="stat"><strong id="statDone">0</strong><span>отмечено</span></div><div class="stat"><strong id="statTotal">0</strong><span>в плане</span></div><div class="stat"><strong id="statRate">0%</strong><span>выполнение</span></div><button class="stat stat-button" id="openMarkedHistory" type="button" aria-label="Нажмите, чтобы открыть историю отметок"><strong id="statStreak">0</strong><span id="markedDaysCaption">дней с отметками</span><small class="stat-open-hint">История ↗</small></button></div><p class="hint" style="margin-top:15px">Отмечайте приём по своему плану. Приложение не заменяет рекомендации врача.</p></aside></div><div class="panel ai-launcher"><div class="ai-launcher-mark">✦</div><div class="ai-launcher-copy"><div class="ai-launcher-kicker">COSMOS AI</div><h3>Ваш помощник на каждый день</h3><p>Можно спросить о чём угодно — объяснит, поддержит и поможет найти следующий шаг.</p></div><button class="btn ai-open-button" id="openAiChat" type="button">Открыть помощника</button><span class="ai-launcher-note" id="aiLauncherStatus">ИИ-помощник подключён</span></div>
@@ -4851,7 +4851,7 @@ body nav.nav button.active .nav-icon svg{stroke:#a8e3d0!important;stroke-width:1
 'use strict';
 try{
  const scene=document.getElementById('cosmosScene');
- if(!scene||scene.dataset.backgroundMode==='fluted'||scene.dataset.seasonFxMounted==='true')return;
+ if(!scene||scene.dataset.backgroundMode==='contour'||scene.dataset.seasonFxMounted==='true')return;
  scene.dataset.seasonFxMounted='true';
  const reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const canvas=document.createElement('canvas');
@@ -5382,68 +5382,8 @@ body #profileView .push-settings-card #pushTestButton.cosmos-cosmic-action:focus
 </script>
 
 
-<style id="cosmos-fluted-background-v1">
-/* Full-bleed frosted light. Fine luminous ribs, no dark stripe pattern,
-   particle layer or external rendering dependency. */
-#cosmosScene[data-background-mode="fluted"]{
- background:linear-gradient(145deg,#183d4b 0%,#122e42 48%,#232c48 100%)!important;
-}
-#cosmosScene[data-background-mode="fluted"]::before{
- animation:none!important;
- background:radial-gradient(ellipse at 18% 24%,rgba(81,180,185,.24),transparent 56%),
- radial-gradient(ellipse at 86% 75%,rgba(125,110,197,.21),transparent 57%)!important;
- opacity:1!important;filter:none!important;transform:none!important;
-}
-#cosmosScene > .cosmos-fluted-light{
- position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
- --fluted-rib:15px;
- --fluted-blue:rgba(95,177,223,.52);
- --fluted-mint:rgba(105,220,199,.44);
- --fluted-violet:rgba(155,132,221,.40);
- background:none;opacity:1;
-}
-#cosmosScene > .cosmos-fluted-light::before{
- content:"";position:absolute;inset:-5% -16%;pointer-events:none;
- background:
- radial-gradient(ellipse 10% 110% at 15% 50%,var(--fluted-mint),transparent 100%),
- radial-gradient(ellipse 13% 100% at 43% 42%,var(--fluted-blue),transparent 100%),
- radial-gradient(ellipse 11% 110% at 78% 58%,var(--fluted-violet),transparent 100%);
- opacity:.76;
- animation:cosmos-fluted-drift-v1 28s ease-in-out infinite;
-}
-#cosmosScene > .cosmos-fluted-light::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:repeating-linear-gradient(90deg,rgba(208,248,255,.065) 0px,rgba(208,248,255,.028) 2px,transparent 6px,transparent var(--fluted-rib));
- opacity:.72;
-}
-#cosmosScene[data-theme="galaxy"] > .cosmos-fluted-light{--fluted-violet:rgba(167,142,232,.48)}
-#cosmosScene[data-theme="forest"] > .cosmos-fluted-light{--fluted-mint:rgba(111,224,175,.48)}
-#cosmosScene[data-theme="sunrise"] > .cosmos-fluted-light{--fluted-violet:rgba(230,177,151,.37)}
-@keyframes cosmos-fluted-drift-v1{
- 0%,100%{transform:translateX(-7%);opacity:.66}
- 50%{transform:translateX(7%);opacity:.88}
-}
-@media(max-width:720px){
- #cosmosScene > .cosmos-fluted-light{--fluted-rib:15px}
- #cosmosScene > .cosmos-fluted-light::before{animation-duration:22s}
-}
-#cosmosScene[data-fluted-paused="true"] > .cosmos-fluted-light::before,
-#cosmosScene[data-fluted-paused="true"]::before{animation-play-state:paused!important}
-#cosmosScene[data-background-mode="fluted"]::after{content:none!important;display:none!important;animation:none!important}
-#cosmosScene[data-background-mode="fluted"] > .cosmos-seasonal-canvas{display:none!important}
-@media(prefers-reduced-motion:reduce){
- #cosmosScene > .cosmos-fluted-light::before{animation:none;transform:none;opacity:.72}
-}
-</style>
-<script id="cosmos-fluted-background-visibility-v1">
-(()=>{
- const scene=document.getElementById('cosmosScene');
- if(!scene||!scene.querySelector('.cosmos-fluted-light'))return;
- const sync=()=>{scene.dataset.flutedPaused=String(document.hidden)};
- document.addEventListener('visibilitychange',sync,{passive:true});
- sync();
-})();
-</script>
+
+
 
 
 <style id="cosmos-edge-to-edge-v1">
@@ -5585,12 +5525,12 @@ html body > main.shell{
  height:auto!important;min-height:0!important;max-height:none!important;
  padding-bottom:12px!important;scroll-padding-bottom:12px;overflow-y:auto!important;
 }
-html body > #cosmosScene[data-background-mode="fluted"]{
+html body > #cosmosScene[data-background-mode="contour"]{
  inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;
  background:radial-gradient(ellipse at 4% 5%,#20565d,transparent 58%),radial-gradient(ellipse at 96% 87%,#353b62,transparent 64%),#0b2436!important;
 }
-#cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light::after{opacity:.23}
-#cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light::before{filter:opacity(.65)}
+
+
 body main.shell:has(#calendarView.active) > .waywhales-signature,
 body main.shell:has(#calendarView.active) > .hero{display:none!important}
 body main.shell #calendarView.active{margin:0 auto!important;width:100%;max-width:680px}
@@ -5661,25 +5601,16 @@ body #calendarView.active #dayHistory .supp{background:#092a3b45!important;borde
 }
 </style>
 <style id="cosmos-open-layout">
-html:root{background:#193954!important}
+html:root{background:#050506!important}
 html:root body{background:transparent!important}
-html:root body > #cosmosScene[data-background-mode="fluted"]{
- background:
- radial-gradient(ellipse 85% 72% at 0% 12%,#1e666b,transparent 100%),
- radial-gradient(ellipse 74% 44% at 100% 55%,#544f8a,transparent 100%),
- radial-gradient(ellipse 85% 63% at 80% 6%,#28527c,transparent 100%),#193954!important;
- transition:none!important;
+html:root body > #cosmosScene[data-background-mode="contour"]{
+ background:#050506!important;pointer-events:none!important;opacity:1!important;filter:none!important;transform:none!important;
 }
-html:root body > #cosmosScene[data-background-mode="fluted"]::before,
-html:root body > #cosmosScene[data-background-mode="fluted"]::after{
- content:none!important;display:none!important;animation:none!important;
+html:root body > #cosmosScene[data-background-mode="contour"]::before,
+html:root body > #cosmosScene[data-background-mode="contour"]::after{display:none!important;content:none!important}
+html:root body > #cosmosScene > #cosmosContours{
+ display:block!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 }
-html:root #cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light{
- -webkit-mask-image:linear-gradient(#000 64%,transparent 100%);
- mask-image:linear-gradient(#000 64%,transparent 100%);
-}
-html:root #cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light::after{opacity:.79}
-html:root #cosmosScene[data-background-mode="fluted"] > .cosmos-fluted-light::before{filter:opacity(.52)}
 html:root body > main.shell{background:none!important;box-shadow:none!important;border:0!important}
 html:root body main.shell :is(#homeView,#calendarView,#profileView).view :is(.panel:not(.section-glass),.profile-card:not(.section-glass),.month-result,.month-row,.supp,.empty,.stat,.plan-day-switch,.push-install-help,.profile-intro,.selected-day-result,.selected-day-toolbar,.history-day-head,#pushStatus,#todayList,#dayHistory,.profile-inline-actions,.push-switch-row,.push-settings-card .field),
 html:root body main.shell > .hero,
@@ -5754,7 +5685,7 @@ html.lumen:root body{
  padding:var(--ceiling) 0 0!important;box-sizing:border-box!important;
  overflow:hidden!important;
 }
-html.lumen:root body > #cosmosScene[data-background-mode="fluted"]{
+html.lumen:root body > #cosmosScene[data-background-mode="contour"]{
  position:absolute!important;inset:0!important;height:auto!important;min-height:0!important;max-height:none!important;
 }
 html.lumen:root body > main.shell{
@@ -5989,4 +5920,130 @@ html.lumen:root body main.shell #profileView .section-glass :is(.push-privacy-no
  html.lumen #homeView .section-glass #planDaySwitch{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
+<script id="cosmos-contour-field">
+/* Contour Field · Buddilov Drops · t.me/buddilov_drops_bot */
+(()=>{
+const cv=document.getElementById('cosmosContours'),hero=document.querySelector('main.shell > .hero');
+const CFG={count:90000,size:1.5,levels:4,alpha:.36,calm:.85,loop:36};
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false});
+if(!gl)return;
+const VS=`attribute vec3 a;
+uniform float uT;uniform vec2 uRes;uniform vec3 uTr[6];uniform vec4 uRip[3];uniform float uSize;uniform float uLev;uniform float uDpr;
+varying highp float vA;
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 perm(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float sn(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+ vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+ vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=mod289(i);
+ vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+ float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+ vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+ vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+ vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+ vec4 nm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;
+ vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+ return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+float F(vec2 p){float an=uT*6.2831853;
+ return sn(vec3(p*.62,0.)+vec3(cos(an),sin(an),0.)*.22)+.3*sn(vec3(p*1.3,4.)+vec3(-sin(an),cos(an),0.)*.14);}
+float Mk(vec2 p){float an=uT*6.2831853;return smoothstep(-.45,.3,sn(vec3(p*.5,9.)+vec3(sin(an),cos(an),0.)*.12));}
+void main(){
+ float asp=uRes.x/uRes.y;
+ vec2 p=a.xy*vec2(asp,1.)*1.08;
+ for(int k=0;k<2;k++){
+  float e=.004;float f=F(p)*uLev;
+  vec2 gr=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e)*uLev;
+  float d=f-floor(f+.5);
+  p-=gr*d/max(dot(gr,gr),2.2);
+ }
+ vec2 grd=vec2(F(p+vec2(.004,0.))-F(p-vec2(.004,0.)),F(p+vec2(0.,.004))-F(p-vec2(0.,.004)));
+ vec2 nrm=normalize(grd+1e-5);
+ float gm=length(grd)/.008*uLev;float sad=smoothstep(.6,1.8,gm);
+ float j=(a.z-.5);j=j*j*j*8.;
+ p+=nrm*j*.022+vec2(fract(a.z*91.7)-.5,fract(a.z*53.3)-.5)*.004;
+ vec2 off=vec2(0.);float push=0.;
+ for(int i=0;i<6;i++){vec3 tr=uTr[i];if(tr.z<=0.)continue;vec2 dm=p-tr.xy*vec2(asp,1.);float e=exp(-dot(dm,dm)/.05);off+=dm*e*tr.z;push+=e*tr.z;}
+ p+=off*.9;push=min(push,1.)*.08;
+ float glow=0.;
+ for(int i=0;i<3;i++){vec4 r=uRip[i];if(r.w<=0.)continue;
+  vec2 c=r.xy*vec2(asp,1.);vec2 dr=p-c;float l=length(dr);float R=r.z;
+  float w=exp(-(l-R)*(l-R)/.004)*r.w;p+=dr/max(l,1e-3)*w*.035;glow+=w*.7;}
+ float pres=Mk(p);
+ gl_Position=vec4(p/vec2(asp,1.),0.,1.);
+ vA=pres*sad*(.75+.25*a.z)*(1.+push*4.+glow*1.2);
+ gl_PointSize=uSize*uDpr*(1.+push*1.5);
+}`, FS=`precision highp float;varying highp float vA;uniform float uAlpha;uniform vec2 uRes;uniform vec4 uCalm;uniform float uCalmK;
+void main(){vec2 c=gl_PointCoord-.5;float r=dot(c,c);if(r>.25)discard;
+ vec2 fc=gl_FragCoord.xy/uRes;
+ vec2 q=max(vec2(0.),max(uCalm.xy-fc,fc-uCalm.zw));float z=1.-smoothstep(0.,.3,length(q));
+ float a=uAlpha*vA*(1.-uCalmK*z)*(1.-r*3.);
+ gl_FragColor=vec4(vec3(.93,.93,.95)*a,a);}`;
+let pr,U;
+function setup(){
+ pr=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){
+  const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(pr,sh);gl.deleteShader(sh);
+ }
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
+ gl.useProgram(pr);
+ let sd=1234567;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const arr=new Float32Array(CFG.count*3);
+ for(let i=0;i<arr.length;i+=3){arr[i]=rnd()*2-1;arr[i+1]=rnd()*2-1;arr[i+2]=rnd()}
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
+ U={};for(const n of ['T','Res','Tr','Rip','Size','Lev','Dpr','Alpha','Calm','CalmK'])U[n]=gl.getUniformLocation(pr,'u'+n);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.02,.02,.024,1);
+ gl.uniform1f(U.Size,CFG.size);gl.uniform1f(U.Lev,CFG.levels);gl.uniform1f(U.Alpha,CFG.alpha);
+ cv.dataset.renderer='webgl';
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),trail=new Float32Array(18),waves=new Float32Array(12);
+const ages=[0,100,220,360,520,720],weights=[.42,.26,.16,.09,.05,.02],rips=[],hist=[];
+let x=0,y=0,m=0,tx=0,ty=0,tm=0,frame=0,last=0,clock=0,lost=false;
+function pointer(e){tx=e.clientX/cv.clientWidth*2-1;ty=1-e.clientY/cv.clientHeight*2;tm=1}
+addEventListener('pointermove',pointer,{passive:true});
+addEventListener('pointerdown',e=>{pointer(e);rips.unshift([tx,ty,clock]);if(rips.length>3)rips.pop()},{passive:true});
+for(const event of ['pointerup','pointercancel','pointerleave','blur'])addEventListener(event,()=>tm=0);
+function request(){
+ if(!frame&&!document.hidden&&!lost)frame=requestAnimationFrame(draw);
+}
+function draw(now){
+ frame=0;
+ if(document.hidden||lost)return;
+ if(last&&now-last<32&&!reduce.matches){request();return}
+ const dt=last?Math.min(50,now-last):0;last=now;
+ if(!reduce.matches)clock+=dt;
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(!w||!h)return;
+ const W=Math.round(w*d),H=Math.round(h*d);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ gl.viewport(0,0,W,H);
+ const k=1-Math.exp(-dt*.004);x+=(tx-x)*k;y+=(ty-y)*k;m+=(tm-m)*k;
+ hist.unshift([clock,x,y,m]);if(hist.length>32)hist.pop();
+ for(let i=0;i<6;i++){
+  const p=hist.find(v=>v[0]<=clock-ages[i])||hist[hist.length-1];
+  trail.set([p[1],p[2],reduce.matches?0:p[3]*weights[i]],i*3);
+ }
+ waves.fill(0);
+ if(!reduce.matches)rips.forEach(([rx,ry,t],i)=>{const a=(clock-t)/1000;waves.set([rx,ry,a*.9,Math.max(0,1-a/1.6)],i*4)});
+ gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform1f(U.T,(clock/1000/CFG.loop)%1);gl.uniform2f(U.Res,W,H);gl.uniform1f(U.Dpr,d);
+ gl.uniform3fv(U.Tr,trail);gl.uniform4fv(U.Rip,waves);
+ const r=hero?.getBoundingClientRect();
+ if(r&&r.height&&r.bottom>0){
+  gl.uniform4f(U.Calm,r.left/w,1-r.bottom/h,r.right/w,1-r.top/h);gl.uniform1f(U.CalmK,CFG.calm);
+ }else gl.uniform1f(U.CalmK,0);
+ gl.drawArrays(gl.POINTS,0,CFG.count);
+ if(!reduce.matches)request();
+}
+function stop(){cancelAnimationFrame(frame);frame=0;last=0;tm=m=0;hist.length=rips.length=0}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;stop()});
+cv.addEventListener('webglcontextrestored',()=>{lost=false;setup();request()});
+document.addEventListener('visibilitychange',()=>document.hidden?stop():request());
+addEventListener('pagehide',stop);addEventListener('pageshow',request);
+addEventListener('resize',request);reduce.addEventListener('change',request);
+if(window.ResizeObserver)new ResizeObserver(request).observe(cv);
+setup();request();
+})();
+</script>
 </body></html>
