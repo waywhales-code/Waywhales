@@ -1,16 +1,26 @@
-const CACHE='waywhales-static-v117';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png?v=9','./apple-touch-icon.png','./cosmos-icon-v2.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('waywhales-static-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+const CACHE='waywhales-static-pause-118';
+const root=new URL(self.registration.scope);
+const page=new URL('index.html',root).href;
+function isApp(url){
+ const u=new URL(url);
+ return u.origin===root.origin && [root.pathname,root.pathname+'index.html'].includes(u.pathname);
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const response=await fetch(page,{cache:'reload'});
+ if(!response.ok || !(await response.clone().text()).includes('COSMOS — проект временно приостановлен'))throw Error('Pause page unavailable');
+ await (await caches.open(CACHE)).put(page,response);
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith('waywhales-static-')&&k!==CACHE).map(k=>caches.delete(k)));
+ await self.clients.claim();
+ const windows=await self.clients.matchAll({type:'window'});
+ await Promise.allSettled(windows.filter(w=>isApp(w.url)).map(w=>w.navigate(w.url)));
+})()));
 self.addEventListener('fetch',event=>{
- if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;
- // The reference site handles its own pages outside the COSMOS offline cache.
- const guidePath = new URL('spravochnik', self.registration.scope).pathname;
- const requestPath = new URL(event.request.url).pathname;
- if(requestPath === guidePath || requestPath.startsWith(guidePath + '/'))return;
- const isPage=event.request.mode==='navigate'||new URL(event.request.url).pathname.endsWith('/index.html')||new URL(event.request.url).pathname.endsWith('/Waywhales/');
- if(isPage){event.respondWith(fetch(event.request,{cache:'no-store'}).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put('./index.html',copy))}return response}).catch(()=>caches.match('./index.html')));return}
- event.respondWith(caches.match(event.request).then(hit=>hit||fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}return response})));
+ if(event.request.method==='GET' && isApp(event.request.url)){
+   event.respondWith(caches.match(page,{cacheName:CACHE}).then(hit=>hit||fetch(page,{cache:'no-store'})));
+ }
 });
 self.addEventListener('push',event=>{
  let payload={};
